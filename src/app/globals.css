@@ -126,6 +126,25 @@ button {
   color: inherit;
 }
 
+/* Anything you can click shows a pointing hand. The signal bars keep their own drag cursor. */
+button,
+[role="button"],
+[role="tab"],
+summary,
+a[href],
+label[for],
+select,
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

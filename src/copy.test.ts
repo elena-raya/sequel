@@ -88,3 +88,14 @@ describe("README says what is true", () => {
     expect(readme).toContain(`${script.length} parts, about ${seconds} seconds`);
   });
 });
+
+describe("cursor", () => {
+  it("shows a pointer on everything clickable", () => {
+    const css = readFileSync(join(appRoot, "src/app/globals.css"), "utf8");
+    const rule = css.match(/([^{}]*)\{\s*cursor: pointer;\s*\}/);
+    expect(rule, "a global cursor rule").toBeTruthy();
+    for (const sel of ["button", '[role="button"]', '[role="tab"]', "summary", "a[href]", "select", 'input[type="range"]']) {
+      expect(rule![1], sel).toContain(sel);
+    }
+  });
+});
