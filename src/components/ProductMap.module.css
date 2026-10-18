@@ -1,0 +1,226 @@
+.figure {
+  margin: 0 auto;
+  max-width: 560px;
+  /* The map lies on a tilted plane, so the products stand on it like discs. */
+  transform: perspective(1600px) rotateX(10deg);
+  transform-origin: 50% 75%;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 700ms ease-out forwards;
+  stroke-width: 2;
+}
+
+.line-on {
+  stroke: var(--accent);
+}
+
+.line-next {
+  stroke: var(--signal);
+  stroke-width: 3;
+}
+
+.line-off {
+  stroke: var(--line);
+  stroke-dasharray: 0.02 0.03;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hub {
+  fill: var(--lilac);
+  stroke: none;
+}
+
+.hubText {
+  fill: var(--ink);
+  font-family: var(--font-display-stack);
+  font-size: 17px;
+}
+
+.hubSub {
+  fill: var(--ink-2);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.node {
+  stroke-width: 2;
+}
+
+.node-on {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.node-next {
+  fill: var(--signal-soft);
+  stroke: var(--signal);
+}
+
+.node-off {
+  fill: var(--card);
+  stroke: var(--line);
+}
+
+.halo {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.4s ease-out 1.2s infinite;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.icon {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mono-on {
+  stroke: var(--on-accent);
+}
+
+.mono-next {
+  stroke: var(--signal);
+}
+
+.mono-off {
+  stroke: var(--accent);
+}
+
+.label {
+  paint-order: stroke;
+  stroke: var(--on-accent);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.legend {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  margin-top: var(--space-1);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotOn {
+  background: var(--accent);
+}
+
+.dotNext {
+  background: var(--signal-soft);
+  border: 2px solid var(--signal);
+}
+
+.dotOff {
+  background: var(--card);
+  border: 2px solid var(--line);
+}
+
+.ground {
+  fill: var(--accent);
+  opacity: 0.14;
+  filter: blur(3px);
+}
+
+.side-on {
+  fill: color-mix(in srgb, var(--accent) 70%, #000);
+}
+
+.side-next {
+  fill: color-mix(in srgb, var(--signal) 70%, #000);
+}
+
+.side-off {
+  fill: color-mix(in srgb, var(--accent) 22%, var(--paper-2));
+}
+
+.node {
+  transition: transform var(--move);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure {
+    transform: perspective(1500px) rotateX(16deg);
+  }
+}
+
+/* Tapping a product presses it in, so the map answers the finger. */
+.hit {
+  fill: transparent;
+}
+
+.tap {
+  cursor: pointer;
+}
+
+.lift {
+  transition: transform 180ms ease-out;
+}
+
+/* The map does not change on hover. Keyboard focus still shows a ring, below. */
+
+.tap:active .lift {
+  transform: translateY(2px);
+}
+
+.tap:focus-visible {
+  outline: none;
+}
+
+.tap:focus-visible .node {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift {
+    transition: none;
+  }
+}

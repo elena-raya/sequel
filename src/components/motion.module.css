@@ -1,0 +1,64 @@
+/* Depth: scroll reveal and pointer tilt in one transform. Only transform and opacity move. */
+.depth {
+  --rx: 0deg;
+  --ry: 0deg;
+  --ty: 0px;
+  --irx: 0deg;
+  --lift: 0;
+  transform: perspective(1600px) translate3d(0, var(--ty), 0) rotateX(calc(var(--rx) + var(--irx))) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.75, 0.2, 1) var(--delay),
+    opacity 600ms ease var(--delay),
+    box-shadow 300ms ease;
+}
+
+.depth[data-in="false"] {
+  opacity: 0;
+  --ty: 32px;
+  --irx: 6deg;
+}
+
+/* Once it has arrived, the tilt follows the pointer without delay. */
+.depth[data-settled="true"] {
+  transition:
+    transform 180ms ease-out,
+    opacity 200ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Above the fold there is no hidden start, only a short move into place. */
+.depth[data-eager="true"] {
+  animation: enter 700ms cubic-bezier(0.2, 0.75, 0.2, 1) var(--delay) both;
+}
+
+@keyframes enter {
+  from {
+    transform: perspective(1600px) translate3d(0, 24px, 0) rotateX(7deg);
+  }
+}
+
+.depth:hover {
+  box-shadow: var(--shadow-3, 0 10px 18px rgb(27 42 46 / 0.12), 0 30px 60px rgb(27 42 46 / 0.16));
+}
+
+/* An element with no tilt is meant to sit still, so hovering it changes nothing. */
+.depth[data-still="true"]:hover {
+  box-shadow: none;
+}
+
+/* A reveal that has not happened yet keeps its own animations paused, so a drawn line starts when you see it. */
+.depth[data-in="false"] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth,
+  .depth[data-in="false"],
+  .depth[data-eager="true"] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}

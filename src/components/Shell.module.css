@@ -1,0 +1,119 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+}
+
+.tabs {
+  flex: 1;
+  min-width: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  min-height: 48px;
+  padding: 0 var(--space-2);
+  cursor: pointer;
+  flex: none;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: color var(--move), border-color var(--move);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .tab {
+    padding: 0 12px;
+  }
+}
+
+.blurred {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* During the tour the page can scroll but not be clicked, so the tour stays in control. */
+.touring {
+  padding-bottom: 240px;
+}
+
+.touring [role="tabpanel"],
+.touring nav {
+  pointer-events: none;
+}
+
+.tourBtn {
+  flex: none;
+  margin-right: var(--space-2);
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--card);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--step--1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* A bar along the tab strip fills as the page scrolls, where the browser can link animation to scroll. */
+.bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .bar::after {
+    animation: fillbar linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes fillbar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar::after {
+    display: none;
+  }
+}

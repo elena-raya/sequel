@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sequel
 
-## Getting Started
+The next step, with its reason. A small web app that shows how I would decide what a finance team sees next, how I would check the AI behind it, and how I would prove it worked.
 
-First, run the development server:
+Built from public information, invented data, not affiliated with Ramp. Nothing here is real customer data, and no Ramp logo, color or screen is used.
+
+## What is in it
+
+| Tab | What it shows |
+| --- | --- |
+| Workspace | A made-up company. Drag the signal bars and the recommendation changes live. Tap a product on the map to switch it on or off. Flip the tiles for what it will and will never do. Try it, or say not now with a reason |
+| Scorecard | Flip-card gauges for the five measures, and every miss shown as engine versus label |
+| Prove it | A sample-size designer, then a simulator that separates trend from real impact |
+| Ask the data | Six read-only SQL queries on an in-browser SQLite database. Results show as bars first, with Table and SQL one tap away |
+| Growth map | Five growth stages as icons. Tap one to open the AI idea, the risk and the week-one measure |
+| Memo | A decision memo told in icons: recommendation, rejected options, risks, stop rules, two experiments and a 90 day plan |
+
+A voiced tour (11 parts, about 143 seconds, Kokoro) walks through all of it.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # unit and behavior tests
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It works with no API keys. To turn on the optional AI wording, copy `.env.example` to `.env.local` and set `OPENAI_API_KEY`. The key is read on the server only. Every reworded sentence is fact-checked against the data, and a sentence that adds a number or a claim is rejected in favor of the plain wording.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What is real and what is invented
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Invented: the company, every customer, every number in the app, the SQL database, and the simulator.
+- Public: the posting language the screens answer, and the survey findings quoted in the memo. Sources and dates are in `docs/EVIDENCE.md`.
+- My own design: the recommender rules, the scorecard measures, the experiments, the growth map.
 
-## Learn More
+## Known limits, stated plainly
 
-To learn more about Next.js, take a look at the following resources:
+- The 40 scenario labels are my drafts. Two independent labelers still need to label 20 of them blind. Until then the scorecard says "draft labels".
+- The reason accuracy, reliability, and safety checks pass because a rules engine is built to pass them. Relevance is the real test, and it misses 8 of 40. See `docs/FAILURES.md`.
+- The simulator and the sample-size designer run on made-up data. They show the method, not a result at any company's scale.
+- No experiment here has run at Ramp's scale. The customer conversations and the real pilot in the plan have not happened yet.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## The tour voiceover
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The words live in `src/tour/script.json`. Captions and audio both come from it. To re-record:
 
-## Deploy on Vercel
+```bash
+python3 -m venv .venv && .venv/bin/pip install kokoro-onnx soundfile
+.venv/bin/python scripts/generate-voiceover.py            # all parts
+.venv/bin/python scripts/generate-voiceover.py --only s04 # one part
+npm run check:audio                                        # every part has audio
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+It reads the model from `~/.cache/kokoro`, uses the voice `af_heart` at speed 0.96, and needs `ffmpeg`. Without audio files, the tour falls back to timed captions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Motion and depth
+
+Cards, the product map and the header scene use CSS 3D transforms. Panels tilt toward the pointer, rise into view as you scroll, and charts draw their lines when they appear. A bar under the tabs fills as you scroll, and the header scene turns with the page, in browsers that support scroll-linked animation. Only `transform` and `opacity` move, so layout never shifts. With reduced motion turned on, everything is still and fully visible.
+
+## Notes
+
+`docs/` holds the brief, the decisions, the evidence board, and the recommender's failures.
+
+Design tokens live in `src/app/globals.css` and nowhere else. The type is Helvetica (Helvetica Neue first, Arial where Helvetica is missing) and the SQL editor is monospace. The page loads nothing from other sites and sets no cookies, no tracking, and no accounts. Security headers and a strict content security policy are set in `next.config.ts`.

@@ -1,0 +1,187 @@
+.fig {
+  margin: 0;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cap {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  margin-top: 4px;
+}
+
+.axis {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.tick {
+  stroke: var(--ink-2);
+  stroke-dasharray: 3 3;
+}
+
+.launch {
+  stroke: var(--ink-2);
+  stroke-dasharray: 4 4;
+}
+
+.areaA {
+  fill: var(--accent);
+  opacity: 0.12;
+}
+
+.areaB {
+  fill: var(--signal);
+  opacity: 0.22;
+}
+
+.lineA {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.lineB {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.lineAll {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.gap {
+  fill: var(--signal);
+  opacity: 0.18;
+}
+
+.arrow {
+  stroke: var(--signal);
+  stroke-width: 2.5;
+}
+
+.dot {
+  fill: var(--signal);
+  stroke: var(--card);
+  stroke-width: 3;
+}
+
+.lab {
+  fill: var(--ink-2);
+  font-size: 12px;
+}
+
+.labStrong {
+  fill: var(--signal);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.legend {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  border-top: 3px solid;
+}
+
+.swAll {
+  border-color: var(--accent);
+  border-top-style: dashed !important;
+}
+
+.swB {
+  border-color: var(--signal);
+}
+
+.swA {
+  border-color: var(--accent);
+}
+
+.text {
+  margin-top: var(--space-1);
+  font-size: var(--step--1);
+}
+
+.text summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  text-decoration: underline;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.textBody {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 6px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.table th {
+  background: var(--paper-2);
+  font-weight: 600;
+}
+
+.here td {
+  font-weight: 600;
+  color: var(--signal);
+}
+
+/* Lines draw themselves in when the chart scrolls into view. */
+.drawn {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawline 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+@keyframes drawline {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawn {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}

@@ -1,0 +1,117 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Designer } from "./Designer";
+import { GrowthMap } from "./GrowthMap";
+import { Memo } from "./Memo";
+import { Scorecard } from "./Scorecard";
+import { SqlLab } from "./SqlLab";
+import { Tour, type Phase } from "./Tour";
+import { Workspace } from "./Workspace";
+import styles from "./Shell.module.css";
+
+const tabs = [
+  { id: "workspace", label: "Workspace" },
+  { id: "scorecard", label: "Scorecard" },
+  { id: "experiment", label: "Prove it" },
+  { id: "sql", label: "Ask the data" },
+  { id: "growth", label: "Growth map" },
+  { id: "memo", label: "Memo" },
+] as const;
+
+type TabId = (typeof tabs)[number]["id"];
+
+export function Shell() {
+  const [active, setActive] = useState<TabId>("workspace");
+  const [phase, setPhase] = useState<Phase>("welcome");
+  // A tab's contents mount the first time it opens and then stay, so the page loads fast and keeps state.
+  const [visited, setVisited] = useState<Set<TabId>>(() => new Set<TabId>(["workspace"]));
+  const go = useCallback((id: TabId) => {
+    setActive(id);
+    setVisited((v) => (v.has(id) ? v : new Set(v).add(id)));
+  }, []);
+  // Opening a query from another tab remounts the SQL tab on that query.
+  const [sqlOpen, setSqlOpen] = useState({ id: "q1", n: 0 });
+
+  // Stable, so the tour's effects do not restart every time this component renders.
+  const setTab = useCallback(
+    (id: string) => {
+      if (tabs.some((t) => t.id === id)) go(id as TabId);
+    },
+    [go],
+  );
+  const openQuery = (id: string) => {
+    setSqlOpen((s) => ({ id, n: s.n + 1 }));
+    go("sql");
+  };
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  // On a phone the tab bar scrolls sideways, so keep the chosen tab in view.
+  useEffect(() => {
+    refs.current[active]?.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }, [active]);
+
+  function onKey(e: React.KeyboardEvent, index: number) {
+    let next = index;
+    if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    go(tabs[next].id);
+    refs.current[tabs[next].id]?.focus();
+  }
+
+  return (
+    <>
+      <Tour phase={phase} setPhase={setPhase} setTab={setTab} />
+      <div className={`${phase === "welcome" ? styles.blurred : ""} ${phase === "playing" ? styles.touring : ""}`}>
+      <nav className={styles.bar} aria-label="Sections" data-tour="nav">
+        <div role="tablist" className={styles.tabs}>
+          {tabs.map((t, i) => (
+            <button
+              key={t.id}
+              ref={(el) => {
+                refs.current[t.id] = el;
+              }}
+              role="tab"
+              id={`tab-${t.id}`}
+              aria-selected={active === t.id}
+              aria-controls={`panel-${t.id}`}
+              tabIndex={active === t.id ? 0 : -1}
+              className={styles.tab}
+              onClick={() => go(t.id)}
+              onKeyDown={(e) => onKey(e, i)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        {phase === "done" && (
+          <button className={styles.tourBtn} onClick={() => setPhase("welcome")}>Take the tour</button>
+        )}
+      </nav>
+      {/* Both panels stay mounted so the workspace keeps its state when you switch. */}
+      <div role="tabpanel" id="panel-workspace" aria-labelledby="tab-workspace" hidden={active !== "workspace"}>
+        <Workspace />
+      </div>
+      <div role="tabpanel" id="panel-scorecard" aria-labelledby="tab-scorecard" hidden={active !== "scorecard"}>
+        {visited.has("scorecard") || active === "scorecard" ? <Scorecard /> : null}
+      </div>
+      <div role="tabpanel" id="panel-experiment" aria-labelledby="tab-experiment" hidden={active !== "experiment"}>
+        {visited.has("experiment") || active === "experiment" ? <Designer onNavigate={(tab) => go(tab)} /> : null}
+      </div>
+      <div role="tabpanel" id="panel-sql" aria-labelledby="tab-sql" hidden={active !== "sql"}>
+        {visited.has("sql") || active === "sql" ? <SqlLab key={sqlOpen.n} active={active === "sql"} initialQuery={sqlOpen.id} /> : null}
+      </div>
+      <div role="tabpanel" id="panel-growth" aria-labelledby="tab-growth" hidden={active !== "growth"}>
+        {visited.has("growth") || active === "growth" ? <GrowthMap onOpenQuery={openQuery} /> : null}
+      </div>
+      <div role="tabpanel" id="panel-memo" aria-labelledby="tab-memo" hidden={active !== "memo"}>
+        {visited.has("memo") || active === "memo" ? <Memo /> : null}
+      </div>
+      </div>
+    </>
+  );
+}

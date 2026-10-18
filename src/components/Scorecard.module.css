@@ -1,0 +1,231 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2) var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.badge {
+  display: inline-block;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.title {
+  font-size: var(--step-2);
+  margin-top: var(--space-2);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  margin-top: 6px;
+}
+
+.gauges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.gauge {
+  display: block;
+}
+
+.gauge button {
+  min-height: 190px;
+}
+
+.dial {
+  position: relative;
+  width: 84px;
+  height: 84px;
+}
+
+.dial svg {
+  transform: rotate(-90deg);
+  
+}
+
+.bg {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.fg {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  animation: fill 900ms ease-out both;
+}
+
+@keyframes fill {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.pass {
+  stroke: var(--pass);
+}
+
+.caution {
+  stroke: var(--caution);
+}
+
+.stop {
+  stroke: var(--stop);
+}
+
+.pct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0;
+  line-height: 1.05;
+}
+
+.pct b {
+  font-size: 1.2rem;
+}
+
+.pct small {
+  font-size: 0.8rem;
+}
+
+.mname {
+  font-size: var(--step-0);
+}
+
+.count {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--step-1);
+  color: var(--stop);
+}
+
+.tiles {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: 16px;
+  background: var(--sky);
+  box-shadow: var(--shadow-soft);
+  color: var(--ink-2);
+}
+
+.tile dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--step-2);
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.tile dt {
+  font-size: var(--step--1);
+}
+
+.gallery {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.missItem button {
+  min-height: 130px;
+}
+
+.missName {
+  font-size: var(--step-0);
+}
+
+.versus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.side {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: var(--step--1);
+}
+
+.side small {
+  color: var(--ink-2);
+}
+
+.chip {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.expected .chip {
+  background: var(--peach);
+  color: var(--signal);
+}
+
+.vs {
+  color: var(--ink-2);
+}
+
+.sigs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.sigs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--step--1);
+}
+
+.sigs span {
+  color: var(--ink-2);
+}

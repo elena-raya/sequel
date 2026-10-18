@@ -1,0 +1,68 @@
+[
+  {
+    "id": "s01",
+    "tab": "workspace",
+    "target": "header",
+    "text": "Hi, I'm Kamakshi, and I go by Elena. This is Sequel, a small prototype I built for your Growth product manager role. It runs on invented data and public information, and it has no affiliation with Ramp."
+  },
+  {
+    "id": "s02",
+    "tab": "workspace",
+    "target": "who",
+    "text": "Ramp sells many products, and every new one asks a customer to trust it with company money. Meet Dana, a finance admin at a made-up company, with cards already switched on."
+  },
+  {
+    "id": "s03",
+    "tab": "workspace",
+    "target": "map",
+    "text": "This map shows what the company uses and what is still off. The line that lights up last points to the product Sequel suggests next."
+  },
+  {
+    "id": "s04",
+    "tab": "workspace",
+    "target": "reason",
+    "text": "The suggestion names one product, and the reason comes from signals on this same screen. Forty-one vendor bills were paid by hand last month, so Bill pay leads. You can check the number before you read the why."
+  },
+  {
+    "id": "s05",
+    "tab": "workspace",
+    "target": "controls",
+    "text": "Before anyone says yes, the card spells out what the product will do and will never do. It names the data it reads and the person who approves. Public surveys of finance leaders, some paid for by software vendors, keep returning to trust and audit trails."
+  },
+  {
+    "id": "s06",
+    "tab": "workspace",
+    "target": "actions",
+    "text": "When the answer is not now, Sequel asks for a reason. Wrong time, need approval, can't audit it yet, or already covered. Pick one and the next suggestion changes and says why."
+  },
+  {
+    "id": "s07",
+    "tab": "scorecard",
+    "target": "gauges",
+    "text": "Then I grade it. Forty invented companies each carry a draft label I wrote, and independent labelers still need to check them. The reason, reliability and safety checks pass, because a rules engine is built to pass them. Relevance is the real test, and the misses are shown on the page."
+  },
+  {
+    "id": "s08",
+    "tab": "experiment",
+    "target": "designer",
+    "text": "To prove it worked, the test is planned first. Set the baseline rate, the smallest lift worth detecting and the daily traffic. Sequel returns the people needed, the run length, the guardrails, and a decision rule written before anyone looks at results."
+  },
+  {
+    "id": "s09",
+    "tab": "experiment",
+    "target": "simulator",
+    "text": "This simulator shows why a holdout matters. A feature launches, and a before and after view counts the drift and the launch bump as wins. The randomized holdout does not, and the gap between them is shaded."
+  },
+  {
+    "id": "s10",
+    "tab": "growth",
+    "target": "growth",
+    "text": "Across the five growth stages, each stage shows where AI could help, the metric to watch, the risk, and what I would measure in week one."
+  },
+  {
+    "id": "s11",
+    "tab": "memo",
+    "target": "memo-ask",
+    "text": "Here is what is still open. Nothing here has run at Ramp's scale, and my pilot and customer conversations are still ahead. The memo gives my recommendation, what would make me stop, and three questions for your team."
+  }
+]
