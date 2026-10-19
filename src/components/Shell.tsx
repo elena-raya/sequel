@@ -5,6 +5,7 @@ import { Built } from "./Built";
 import { Designer } from "./Designer";
 import { Glyph, type IconName } from "./icons";
 import { GrowthMap } from "./GrowthMap";
+import { Match } from "./Match";
 import { Memo } from "./Memo";
 import { Scorecard } from "./Scorecard";
 import { SqlLab } from "./SqlLab";
@@ -14,6 +15,7 @@ import styles from "./Shell.module.css";
 
 const tabs: readonly { id: string; label: string; icon: IconName }[] = [
   { id: "workspace", label: "Workspace", icon: "spot" },
+  { id: "match", label: "Posting match", icon: "flag" },
   { id: "scorecard", label: "Scorecard", icon: "chart" },
   { id: "experiment", label: "Prove it", icon: "flask" },
   { id: "sql", label: "Ask the data", icon: "db" },
@@ -22,7 +24,7 @@ const tabs: readonly { id: string; label: string; icon: IconName }[] = [
   { id: "memo", label: "Memo", icon: "log" },
 ] as const;
 
-type TabId = "workspace" | "scorecard" | "experiment" | "sql" | "growth" | "memo" | "built";
+type TabId = "workspace" | "match" | "scorecard" | "experiment" | "sql" | "growth" | "memo" | "built";
 
 export function Shell() {
   const [active, setActive] = useState<TabId>("workspace");
@@ -111,6 +113,9 @@ export function Shell() {
       {/* Both panels stay mounted so the workspace keeps its state when you switch. */}
       <div role="tabpanel" id="panel-workspace" aria-labelledby="tab-workspace" hidden={active !== "workspace"}>
         <Workspace />
+      </div>
+      <div role="tabpanel" id="panel-match" aria-labelledby="tab-match" hidden={active !== "match"}>
+        {visited.has("match") || active === "match" ? <Match onOpen={(tab) => go(tab)} /> : null}
       </div>
       <div role="tabpanel" id="panel-scorecard" aria-labelledby="tab-scorecard" hidden={active !== "scorecard"}>
         {visited.has("scorecard") || active === "scorecard" ? <Scorecard /> : null}

@@ -19,7 +19,7 @@ const meta: Record<SignalId, { label: string; unit: string; offLimits?: boolean 
 type Vals = Partial<Record<SignalId, number>>;
 type Dismissal = [ProductId, NotNowReason];
 
-function sig(vals: Vals): Signal[] {
+export function sig(vals: Vals): Signal[] {
   return (Object.keys(vals) as SignalId[]).map((id) => ({
     id,
     value: vals[id] as number,
@@ -48,7 +48,7 @@ function s(
   };
 }
 
-const full = (hp: number, vc: number, cs: number, cd: number, tb: number, ic: number, po: number): Vals => ({
+export const full = (hp: number, vc: number, cs: number, cd: number, tb: number, ic: number, po: number): Vals => ({
   handPaidBills: hp, vendorCount: vc, cardSpendShare: cs, closeDaysLate: cd, tripsBooked: tb, idleCashShare: ic, poRequests: po,
 });
 

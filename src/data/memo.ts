@@ -25,7 +25,7 @@ export const memo = {
     "Dismissals or support contacts pass agreed limits",
     "Controls preview changes nothing, so H1 is wrong",
   ],
-  ask: "Two weeks, one data scientist and one engineer. Guardrails agreed first.",
+  ask: "Two weeks, one data scientist, one engineer and one designer. Marketing joins for partner channels. Guardrails agreed first.",
   questions: [
     "What do you measure first for a new customer?",
     "How do you judge an AI recommendation today?",

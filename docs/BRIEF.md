@@ -18,9 +18,11 @@ Source: the live Ramp posting "Product Manager | Growth", opened 2026-10-17 at j
 | Safeguards for sensitive financial data, transparency, customer control | Controls preview, safety measure | built |
 | Controlled experiments, incremental impact versus underlying trends | Experiment designer, simulator | built |
 | Writes SQL to answer own questions | SQL tab | built |
-| Partner-led growth channels | Partner-led view | stretch |
+| Partner-led growth channels | Growth map, partner-led view | built |
 | Customer research on where finance teams hit friction | Five conversations | needs Kamakshi |
-| Prototyping tools, Figma and Git | Whole build, repo history, design review | Figma step reopened, see DECISIONS.md |
+| Prototyping tools, Figma and Git | How it was built, repo history | Git and Claude Code shown. Figma is not in this build |
+| Growth KPIs and where teams hit friction | KPIs and friction chart on the Growth map | built, on invented data |
+| Every posting line, mapped | Posting match tab | built |
 
 ## Hypotheses
 

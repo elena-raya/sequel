@@ -241,3 +241,115 @@
     animation: none !important;
   }
 }
+
+.kpi {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+}
+
+.kpi b {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.kpi small {
+  font-size: 0.68rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.friction > .tag {
+  justify-self: start;
+}
+
+.friction {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.frictionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--step-1);
+}
+
+.fbars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.fbars li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr 3rem;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--step-0);
+}
+
+.fLabel {
+  font-weight: 500;
+}
+
+.fTrack {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--paper-2);
+  box-shadow: inset 0 1px 2px rgb(40 50 60 / 0.14);
+  overflow: hidden;
+}
+
+.fTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--bar-a), var(--bar-b));
+  animation: fgrow 800ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+@keyframes fgrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.fValue {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .fbars li {
+    grid-template-columns: 1fr 3rem;
+  }
+
+  .fLabel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fTrack i {
+    animation: none;
+  }
+}

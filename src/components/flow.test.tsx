@@ -208,7 +208,7 @@ describe("Tour and tabs", () => {
     const workspaceTab = screen.getByRole("tab", { name: "Workspace" });
     workspaceTab.focus();
     await user.keyboard("{ArrowRight}");
-    expect(screen.getByRole("tab", { name: "Scorecard" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("tab", { name: "Posting match" }).getAttribute("aria-selected")).toBe("true");
     await user.click(screen.getByRole("tab", { name: "Prove it" }));
     expect(screen.getByRole("heading", { name: "Prove it worked" })).toBeTruthy();
   });

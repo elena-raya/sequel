@@ -6,6 +6,12 @@
     "text": "Hi, I'm Kamakshi, and I go by Elena. This is Sequel, a small prototype I built for your Growth product manager role. It runs on invented data and public information, and it has no affiliation with Ramp."
   },
   {
+    "id": "s17",
+    "tab": "match",
+    "target": "match-list",
+    "text": "Before the demo, this page maps every line of your posting to where I show it. Each row says whether the app shows it, whether it lives on my resume, or whether it is only partly there, and one tap opens the screen."
+  },
+  {
     "id": "s02",
     "tab": "workspace",
     "target": "who",
@@ -57,7 +63,13 @@
     "id": "s10",
     "tab": "growth",
     "target": "growth",
-    "text": "Across the five growth stages, each stage shows where AI could help, the metric to watch, the risk, and what I would measure in week one."
+    "text": "Across the five growth stages, each stage shows where AI could help, the metric to watch, the risk, and what I would measure in week one. Where the data has it, the live number sits on the card, and a friction chart shows why people say not now."
+  },
+  {
+    "id": "s18",
+    "tab": "growth",
+    "target": "partner-view",
+    "text": "Partner-led growth gets its own view. An accounting firm sits in the middle, each client gets its own next step from the same rules, and the firm sees only what the client shares."
   },
   {
     "id": "s12",
@@ -81,7 +93,7 @@
     "id": "s15",
     "tab": "memo",
     "target": "memo-experiments",
-    "text": "Then the ask. Two weeks with a data scientist and an engineer, and two experiments ready to run. Each shows the people needed and the guardrails, and the decision rule is one tap away."
+    "text": "Then the ask. Two weeks with a data scientist, an engineer and a designer, and two experiments ready to run. Each shows the people needed and the guardrails, and the decision rule is one tap away."
   },
   {
     "id": "s16",

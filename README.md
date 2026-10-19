@@ -9,6 +9,7 @@ Built from public information, invented data, not affiliated with Ramp. Nothing 
 | Tab | What it shows |
 | --- | --- |
 | Workspace | A made-up company. Drag the signal bars and the recommendation changes live. Tap a product on the map to switch it on or off. Flip the tiles for what it will and will never do. Try it, or say not now with a reason |
+| Posting match | Every line of the Ramp Growth PM posting mapped to the screen that answers it, or marked as on my resume or only partly there |
 | Scorecard | Flip-card gauges for the five measures, and every miss shown as engine versus label |
 | Prove it | A sample-size designer, then a simulator that separates trend from real impact |
 | Ask the data | Six read-only SQL queries on an in-browser SQLite database. Results show as bars first, with Table and SQL one tap away |
@@ -16,7 +17,7 @@ Built from public information, invented data, not affiliated with Ramp. Nothing 
 | Memo | A decision memo told in icons: recommendation, rejected options, risks, stop rules, two experiments and a 90 day plan |
 | How it was built | The problem in one line, how AI built it, what the AI does inside the app, what checks it, what is not done yet, and a copyable short answer |
 
-A voiced tour (16 parts, about 197 seconds, Kokoro) walks through all of it, memo included.
+A voiced tour (18 parts, about 229 seconds, Kokoro) walks through all of it, memo included.
 
 ## Run it
 
