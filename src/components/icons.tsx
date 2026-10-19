@@ -6,7 +6,7 @@ export type IconName =
   | "check" | "cross" | "spot" | "spend" | "grow"
   | "db" | "person" | "users" | "shield" | "clock" | "stop" | "bolt" | "flag" | "bulb"
   | "target" | "lock" | "eye" | "spark" | "flask" | "scale" | "alert" | "arrow" | "repeat"
-  | "coin" | "chart" | "play" | "info" | "reset" | "hand" | "log" | "table" | "code";
+  | "coin" | "chart" | "play" | "pause" | "prev" | "next" | "captions" | "exit" | "info" | "reset" | "hand" | "log" | "table" | "code";
 
 const paths: Record<IconName, React.ReactNode> = {
   spot: (<><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></>),
@@ -41,6 +41,11 @@ const paths: Record<IconName, React.ReactNode> = {
   coin: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v10M9.5 9.5c.5-1 1.5-1.5 2.5-1.5 1.5 0 2.5.8 2.5 2s-1 1.8-2.5 2-2.5.8-2.5 2 1 2 2.5 2c1 0 2-.5 2.5-1.5" /></>),
   chart: <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />,
   play: <path d="M8 5.5v13l11-6.5z" />,
+  pause: <path d="M8 5v14M16 5v14" />,
+  prev: <path d="M18 5v14L8 12zM6 5v14" />,
+  next: <path d="M6 5v14l10-7zM18 5v14" />,
+  captions: (<><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3" /></>),
+  exit: <path d="M6 6l12 12M18 6 6 18" />,
   info: (<><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>),
   reset: (<><path d="M4 12a8 8 0 1 0 3-6.2" /><path d="M4 4v5h5" /></>),
   hand: (<><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v7M15 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6.5 7S6 18.500 5 15l-2-4a1.500 1.500 0 0 1 2.500-1.500L9 13" /></>),

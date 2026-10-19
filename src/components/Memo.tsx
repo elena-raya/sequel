@@ -29,7 +29,7 @@ export function Memo() {
     <main className={styles.page}>
       <header className={styles.head}>
         <div>
-          <p className={styles.badge}>Decision memo · built from public information, invented data, not affiliated with Ramp</p>
+          <p className={styles.badge}>Decision memo · built from public information, with sample data</p>
           <h1 className="sr">{memo.title}</h1>
         </div>
         <button className={`${styles.print} noprint`} onClick={() => window.print()}>

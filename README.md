@@ -2,13 +2,13 @@
 
 The next step, with its reason. A small web app that shows how I would decide what a finance team sees next, how I would check the AI behind it, and how I would prove it worked.
 
-Built from public information, invented data, not affiliated with Ramp. Nothing here is real customer data, and no Ramp logo, color or screen is used.
+Built from public information, with sample data. Nothing here is real customer data, and no Ramp logo, color or screen is used.
 
 ## What is in it
 
 | Tab | What it shows |
 | --- | --- |
-| Workspace | A made-up company. Drag the signal bars and the recommendation changes live. Tap a product on the map to switch it on or off. Flip the tiles for what it will and will never do. Try it, or say not now with a reason |
+| Workspace | A sample company. Drag the signal bars and the recommendation changes live. Tap a product on the map to switch it on or off. Flip the tiles for what it will and will never do. Try it, or say not now with a reason |
 | Posting match | Every line of the Ramp Growth PM posting mapped to the screen that answers it, or marked as on my resume or only partly there |
 | Scorecard | Flip-card gauges for the five measures, and every miss shown as engine versus label |
 | Prove it | A sample-size designer, then a simulator that separates trend from real impact |
@@ -17,7 +17,7 @@ Built from public information, invented data, not affiliated with Ramp. Nothing 
 | Memo | A decision memo told in icons: recommendation, rejected options, risks, stop rules, two experiments and a 90 day plan |
 | How it was built | The problem in one line, how AI built it, what the AI does inside the app, what checks it, what is not done yet, and a copyable short answer |
 
-A voiced tour (18 parts, about 229 seconds, Kokoro) walks through all of it, memo included.
+A voiced tour (18 parts, about 227 seconds, Kokoro) walks through all of it, memo included.
 
 ## Run it
 
@@ -40,7 +40,7 @@ It works with no API keys. To turn on the optional AI wording, copy `.env.exampl
 
 - The 40 scenario labels are my drafts. Two independent labelers still need to label 20 of them blind. Until then the scorecard says "draft labels".
 - The reason accuracy, reliability, and safety checks pass because a rules engine is built to pass them. Relevance is the real test, and it misses 8 of 40. See `docs/FAILURES.md`.
-- The simulator and the sample-size designer run on made-up data. They show the method, not a result at any company's scale.
+- The simulator and the sample-size designer run on sample data. They show the method, not a result at any company's scale.
 - No experiment here has run at Ramp's scale. The customer conversations and the real pilot in the plan have not happened yet.
 
 ## The tour voiceover

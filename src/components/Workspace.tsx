@@ -130,7 +130,7 @@ export function Workspace() {
   return (
     <main className={styles.page}>
       <h1 className="sr">Sequel</h1>
-      <p className={styles.disclaimer}>Prototype · built from public information, invented data, not affiliated with Ramp</p>
+      <p className={styles.disclaimer}>Prototype · built from public information, with sample data</p>
 
       <section className={styles.grid} aria-label="Workspace">
         <div className={styles.world}>
@@ -275,7 +275,7 @@ export function Workspace() {
       </section>
 
       <footer className={styles.footer}>
-        <p>Built from public information, invented data, not affiliated with Ramp.</p>
+        <p>Built from public information, with sample data.</p>
       </footer>
     </main>
   );

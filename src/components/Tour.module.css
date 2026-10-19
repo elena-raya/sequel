@@ -125,20 +125,20 @@
   right: var(--space-2);
   bottom: calc(var(--bottom-nav) + var(--space-2) + env(safe-area-inset-bottom));
   margin: 0 auto;
-  max-width: 640px;
-  padding: var(--space-2);
-  border-radius: 22px;
+  max-width: 520px;
+  padding: 10px 14px;
+  border-radius: 18px;
   background: color-mix(in srgb, var(--card) 94%, transparent);
   backdrop-filter: saturate(160%) blur(18px);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-2);
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .caption {
   font-family: var(--font-display-stack);
-  font-size: var(--step-0);
+  font-size: var(--step--1);
   line-height: 1.35;
   min-height: 2.7em;
   text-align: center;
@@ -190,8 +190,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
 }
 
 .count {
@@ -254,8 +253,11 @@
 
 .btn,
 .btnPrimary {
-  min-height: 40px;
-  padding: 0 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 999px;
   color: var(--ink-2);
   border: 1px solid var(--line-strong);

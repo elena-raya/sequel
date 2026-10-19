@@ -1,6 +1,6 @@
 # Sequel: brief
 
-Built from public information, invented data, not affiliated with Ramp.
+Built from public information, with sample data.
 
 ## What it is
 
@@ -32,7 +32,7 @@ Source: the live Ramp posting "Product Manager | Growth", opened 2026-10-17 at j
 
 ## Rules on every page
 
-- Says "built from public information, invented data, not affiliated with Ramp."
+- Says "built from public information, with sample data."
 - No Ramp logo, colors or screens.
 - No claim about Ramp that was not read on a page I opened. Ramp's own figures are labeled "their figures."
 - Every claim carries an evidence tag: measured, public, assumption, illustrative.

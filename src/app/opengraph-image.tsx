@@ -30,7 +30,7 @@ export default function Image() {
           <div style={{ fontSize: 48, fontStyle: "italic", color: "#5b626a" }}>The next step, with its reason.</div>
         </div>
         <div style={{ fontSize: 28, color: "#5b626a", fontFamily: "sans-serif" }}>
-          Built from public information, invented data, not affiliated with Ramp.
+          Built from public information, with sample data.
         </div>
       </div>
     ),

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import script from "@/tour/script.json";
 import durations from "@/tour/durations.json";
+import { Glyph } from "./icons";
 import styles from "./Tour.module.css";
 
 export type Phase = "welcome" | "playing" | "done";
@@ -263,11 +264,6 @@ export function Tour({ phase, setPhase, setTab }: Props) {
           </p>
         )}
         {!hasAudio && <p className={styles.warn}>No audio for this part, so the captions keep time.</p>}
-        <div className={styles.path} aria-hidden="true">
-          {script.map((s, i) => (
-            <span key={s.id} className={`${styles.stop} ${i < index ? styles.done : ""} ${i === index ? styles.now : ""}`} />
-          ))}
-        </div>
         <div className={styles.progress} aria-hidden="true"><span style={{ width: `${overall * 100}%` }} /></div>
         <div className={styles.row}>
           <span className={styles.wave} aria-hidden="true" data-on={speaking}>
@@ -275,11 +271,11 @@ export function Tour({ phase, setPhase, setTab }: Props) {
           </span>
           <span className={styles.count}>{index + 1} of {script.length}</span>
           <div className={styles.buttons}>
-            <button type="button" className={styles.btn} onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous part">Back</button>
-            <button type="button" className={styles.btnPrimary} onClick={togglePause}>{paused ? "Play" : "Pause"}</button>
-            <button type="button" className={styles.btn} onClick={() => goTo(index + 1)} aria-label="Next part">{index === script.length - 1 ? "Finish" : "Next"}</button>
-            <button type="button" className={styles.btn} aria-pressed={captions} onClick={() => setCaptions((c) => !c)}>Captions {captions ? "on" : "off"}</button>
-            <button type="button" className={styles.btn} onClick={leave}>Leave</button>
+            <button type="button" className={styles.btn} onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous part" title="Previous"><Glyph name="prev" size={16} /></button>
+            <button type="button" className={styles.btnPrimary} onClick={togglePause} aria-label={paused ? "Play" : "Pause"} title={paused ? "Play" : "Pause"}><Glyph name={paused ? "play" : "pause"} size={16} /></button>
+            <button type="button" className={styles.btn} onClick={() => goTo(index + 1)} aria-label={index === script.length - 1 ? "Finish" : "Next part"} title={index === script.length - 1 ? "Finish" : "Next"}><Glyph name={index === script.length - 1 ? "check" : "next"} size={16} /></button>
+            <button type="button" className={styles.btn} aria-pressed={captions} onClick={() => setCaptions((c) => !c)} aria-label={`Captions ${captions ? "on" : "off"}`} title={`Captions ${captions ? "on" : "off"}`}><Glyph name="captions" size={16} /></button>
+            <button type="button" className={styles.btn} onClick={leave} aria-label="Leave" title="Leave"><Glyph name="exit" size={16} /></button>
           </div>
         </div>
       </div>

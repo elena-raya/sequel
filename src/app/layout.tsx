@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "Sequel",
   openGraph: {
     title: "Sequel",
-    description: "The next step, with its reason. Built from public information, invented data, not affiliated with Ramp.",
+    description: "The next step, with its reason. Built from public information, with sample data.",
     type: "website",
   },
   twitter: { card: "summary_large_image", title: "Sequel" },
   description:
-    "The next step, with its reason. Built from public information, invented data, not affiliated with Ramp.",
+    "The next step, with its reason. Built from public information, with sample data.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

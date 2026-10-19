@@ -157,7 +157,7 @@ describe("Hands-on controls", () => {
 });
 
 describe("Disclaimer", () => {
-  const line = /built from public information, invented data, not affiliated with Ramp/i;
+  const line = /built from public information, with sample data/i;
 
   it("is on the first screen and in the footer", () => {
     render(<Workspace />);
