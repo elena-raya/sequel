@@ -49,11 +49,11 @@
 }
 
 .chip:hover {
-  border-color: var(--accent);
+  border-color: var(--ink-2);
 }
 
 .chip[aria-pressed="true"] {
-  border-color: var(--accent);
+  border-color: var(--ink-2);
   background: var(--accent-soft);
 }
 
@@ -181,7 +181,7 @@
 .run {
   background: var(--accent);
   color: var(--on-accent);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-soft);
 }
 
@@ -192,8 +192,8 @@
 
 .ghost {
   background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
 }
 
 .panelHead {
@@ -230,8 +230,8 @@
 }
 
 .seg button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--card);
+  color: var(--ink);
   box-shadow: var(--shadow-soft);
 }
 
@@ -268,7 +268,7 @@
   height: 100%;
   transform-origin: 0 50%;
   border-radius: 9px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, var(--paper-2)), var(--accent));
+  background: linear-gradient(90deg, var(--bar-a), var(--bar-b));
   box-shadow: var(--shadow-soft);
   animation: growbar 800ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
 }

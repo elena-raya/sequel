@@ -1,15 +1,18 @@
 /* Design tokens live here and nowhere else. Components read these variables only. */
 :root {
-  /* Calm, quiet greys. One muted terracotta marks the single thing to look at. */
+  /* Light greys, one theme. One muted terracotta marks the single thing to look at. */
   --paper: #f6f7f8;
   --paper-2: #eceef0;
   --card: #ffffff;
   --ink: #2b2f33;
   --ink-2: #5b626a;
-  --line: #dfe2e5;
-  --accent: #4b5560;
-  --accent-soft: #e8ebee;
-  --on-accent: #ffffff;
+  --line: #e1e4e7;
+  --line-strong: #c8cdd3;
+  --bar-a: #d3d8dd;
+  --bar-b: #a9b0b8;
+  --accent: #bcc2c9;          /* light grey fills */
+  --accent-soft: #e9ecef;
+  --on-accent: #2b2f33;
   --signal: #b3553d;
   --signal-soft: #f6e8e2;
   --pass: #2a7357;
@@ -50,35 +53,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1b1e21;
-    --paper-2: #24282c;
-    --card: #282c30;
-    --ink: #eceff1;
-    --ink-2: #aab1b8;
-    --line: #383d43;
-    --accent: #b9c0c8;
-    --accent-soft: #353a40;
-    --on-accent: #1b1e21;
-    --signal: #eba08a;
-    --signal-soft: #43302c;
-    --pass: #86d4b0;
-    --caution: #e8c476;
-    --stop: #f09aaa;
-    --mint: #213a30;
-    --sky: #213340;
-    --lilac: #2f3439;
-    --butter: #3d3720;
-    --peach: #40302b;
-    --rose: #3f2c33;
-    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 14px -8px rgb(0 0 0 / 0.45);
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px -10px rgb(0 0 0 / 0.45);
-    --shadow-2: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 32px -16px rgb(0 0 0 / 0.5);
-    --shadow-3: 0 4px 8px rgb(0 0 0 / 0.4), 0 24px 44px -18px rgb(0 0 0 / 0.55);
-    color-scheme: dark;
-  }
-}
 
 * {
   box-sizing: border-box;
@@ -116,7 +90,7 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--ink-2);
   outline-offset: 3px;
   border-radius: 6px;
 }

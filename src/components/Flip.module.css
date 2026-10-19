@@ -50,7 +50,7 @@
 }
 
 .flip:hover .front {
-  border-color: var(--accent);
+  border-color: var(--ink-2);
 }
 
 .pass .front {

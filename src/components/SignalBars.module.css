@@ -55,7 +55,7 @@
   position: absolute;
   inset: 0;
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, var(--paper-2)), var(--accent));
+  background: linear-gradient(90deg, var(--bar-a), var(--bar-b));
   border-radius: 7px;
   transition: transform 160ms ease-out;
   box-shadow: var(--shadow-soft);

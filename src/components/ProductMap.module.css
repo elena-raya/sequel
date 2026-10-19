@@ -21,7 +21,7 @@
 }
 
 .line-on {
-  stroke: var(--accent);
+  stroke: var(--ink-2);
 }
 
 .line-next {
@@ -64,7 +64,7 @@
 
 .node-on {
   fill: var(--accent);
-  stroke: var(--accent);
+  stroke: var(--ink-2);
 }
 
 .node-next {
@@ -100,12 +100,12 @@
 }
 
 .mono-off {
-  stroke: var(--accent);
+  stroke: var(--ink-2);
 }
 
 .label {
   paint-order: stroke;
-  stroke: var(--on-accent);
+  stroke: var(--paper);
   stroke-width: 6px;
   stroke-linejoin: round;
   fill: var(--ink);
@@ -150,7 +150,7 @@
 }
 
 .ground {
-  fill: var(--accent);
+  fill: var(--ink-2);
   opacity: 0.14;
   filter: blur(3px);
 }
@@ -201,7 +201,7 @@
 }
 
 .tap:focus-visible .node {
-  stroke: var(--accent);
+  stroke: var(--ink-2);
   stroke-width: 4;
 }
 

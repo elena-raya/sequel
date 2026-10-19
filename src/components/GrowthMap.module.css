@@ -66,7 +66,7 @@
 }
 
 .open {
-  border-color: var(--accent);
+  border-color: var(--ink-2);
   box-shadow: var(--shadow-2);
 }
 
@@ -89,7 +89,7 @@
     right: calc(var(--space-4) * -1);
     width: 0;
     height: 0;
-    border-left: 10px solid var(--accent);
+    border-left: 10px solid var(--ink-2);
     border-top: 7px solid transparent;
     border-bottom: 7px solid transparent;
     transform: translateX(9px);
@@ -145,7 +145,7 @@
 }
 
 .open .tile {
-  box-shadow: 0 0 0 2px var(--accent);
+  box-shadow: 0 0 0 2px var(--line-strong);
 }
 
 .head:hover .tile {

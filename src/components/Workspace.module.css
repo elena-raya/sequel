@@ -98,7 +98,7 @@
   height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  color: var(--accent);
+  color: var(--ink-2);
   background: var(--card);
   display: grid;
   place-items: center;
@@ -218,7 +218,7 @@
 
 .ringFg {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--ink-2);
   stroke-width: 4;
   stroke-linecap: round;
   transition: stroke-dasharray var(--move);
@@ -291,14 +291,14 @@
 .primary {
   background: var(--accent);
   color: var(--on-accent);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-soft);
 }
 
 .ghost {
   background: var(--card);
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-soft);
 }
 
@@ -382,7 +382,7 @@
   display: grid;
   place-items: center;
   background: var(--lilac);
-  color: var(--accent);
+  color: var(--ink-2);
   box-shadow: var(--shadow-soft);
 }
 

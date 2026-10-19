@@ -30,7 +30,7 @@
 }
 
 .areaA {
-  fill: var(--accent);
+  fill: var(--ink-2);
   opacity: 0.12;
 }
 
@@ -41,7 +41,7 @@
 
 .lineA {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--ink-2);
   stroke-width: 2.5;
   stroke-linejoin: round;
 }
@@ -112,7 +112,7 @@
 }
 
 .swAll {
-  border-color: var(--accent);
+  border-color: var(--ink-2);
   border-top-style: dashed !important;
 }
 
@@ -121,7 +121,7 @@
 }
 
 .swA {
-  border-color: var(--accent);
+  border-color: var(--ink-2);
 }
 
 .text {

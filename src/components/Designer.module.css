@@ -101,7 +101,7 @@
   grid-row: 2;
   width: 100%;
   min-height: 32px;
-  accent-color: var(--accent);
+  accent-color: var(--ink-2);
 }
 
 .link {
@@ -253,14 +253,14 @@
 }
 
 .roll {
-  color: var(--accent);
+  color: var(--ink-2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 46px;
   border-radius: 999px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--line-strong);
   background: var(--card);
   font-weight: 700;
   cursor: pointer;
@@ -348,6 +348,6 @@
 .bar i {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--bar-a), var(--bar-b));
   border-radius: 999px;
 }
