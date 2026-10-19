@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Built } from "./Built";
 import { Designer } from "./Designer";
 import { GrowthMap } from "./GrowthMap";
 import { Memo } from "./Memo";
@@ -17,6 +18,7 @@ const tabs = [
   { id: "sql", label: "Ask the data" },
   { id: "growth", label: "Growth map" },
   { id: "memo", label: "Memo" },
+  { id: "built", label: "How it was built" },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -110,6 +112,9 @@ export function Shell() {
       </div>
       <div role="tabpanel" id="panel-memo" aria-labelledby="tab-memo" hidden={active !== "memo"}>
         {visited.has("memo") || active === "memo" ? <Memo /> : null}
+      </div>
+      <div role="tabpanel" id="panel-built" aria-labelledby="tab-built" hidden={active !== "built"}>
+        {visited.has("built") || active === "built" ? <Built /> : null}
       </div>
       </div>
     </>

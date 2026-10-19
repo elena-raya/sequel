@@ -60,6 +60,12 @@
     "text": "Across the five growth stages, each stage shows where AI could help, the metric to watch, the risk, and what I would measure in week one."
   },
   {
+    "id": "s12",
+    "tab": "built",
+    "target": "built-story",
+    "text": "I built Sequel with Claude Code. Claude planned it with me and wrote the code and tests, and I made the calls on scope, wording and look. The part that reads the data is plain rules with no model, so every answer can be traced, and a fact check blocks any sentence that adds a claim."
+  },
+  {
     "id": "s11",
     "tab": "memo",
     "target": "memo-ask",

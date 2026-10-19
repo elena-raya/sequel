@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { Workspace } from "./Workspace";
 import { Shell } from "./Shell";
+import script from "@/tour/script.json";
 
 class FakeAudio {
   src = "";
@@ -180,11 +181,11 @@ describe("Tour and tabs", () => {
     render(<Shell />);
     await user.click(screen.getByRole("button", { name: "Play the tour" }));
     const bar = screen.getByRole("region", { name: /Voiceover tour controls/ });
-    expect(within(bar).getByText("1 of 11")).toBeTruthy();
+    expect(within(bar).getByText(`1 of ${script.length}`)).toBeTruthy();
     await user.click(within(bar).getByRole("button", { name: "Pause" }));
     expect(within(bar).getByRole("button", { name: "Play" })).toBeTruthy();
     await user.click(within(bar).getByRole("button", { name: "Next part" }));
-    expect(within(bar).getByText("2 of 11")).toBeTruthy();
+    expect(within(bar).getByText(`2 of ${script.length}`)).toBeTruthy();
     await user.click(within(bar).getByRole("button", { name: /Captions on/ }));
     expect(within(bar).getByRole("button", { name: /Captions off/ })).toBeTruthy();
     await user.click(within(bar).getByRole("button", { name: "Leave" }));
