@@ -2,7 +2,7 @@ import type { Product, Signal } from "@/lib/types";
 
 export const company = {
   name: "Harbor and Pine Supply",
-  blurb: "A sample wholesaler of garden and marine hardware.",
+  blurb: "Harbor and Pine Supply, a wholesaler of garden and marine hardware.",
   admin: "Dana",
   adminRole: "Finance admin",
   employees: 85,

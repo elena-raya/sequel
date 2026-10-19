@@ -8,7 +8,7 @@ Built from public information, with sample data. Nothing here is real customer d
 
 | Tab | What it shows |
 | --- | --- |
-| Workspace | A sample company. Drag the signal bars and the recommendation changes live. Tap a product on the map to switch it on or off. Flip the tiles for what it will and will never do. Try it, or say not now with a reason |
+| Workspace | Harbor and Pine Supply, a sample wholesaler. Drag the signal bars and the recommendation changes live. Tap a product on the map to switch it on or off. Flip the tiles for what it will and will never do. Try it, or say not now with a reason |
 | Posting match | Every line of the Ramp Growth PM posting mapped to the screen that answers it, or marked as on my resume or only partly there |
 | Scorecard | Flip-card gauges for the five measures, and every miss shown as engine versus label |
 | Prove it | A sample-size designer, then a simulator that separates trend from real impact |
