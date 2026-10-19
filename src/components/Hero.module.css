@@ -12,7 +12,7 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: rotateX(16deg) rotateY(-16deg);
+  transform: rotateX(10deg) rotateY(-8deg);
 }
 
 @supports (animation-timeline: scroll()) {
@@ -25,10 +25,10 @@
 
 @keyframes turn {
   from {
-    transform: rotateX(16deg) rotateY(-16deg) translateY(0);
+    transform: rotateX(10deg) rotateY(-8deg) translateY(0);
   }
   to {
-    transform: rotateX(8deg) rotateY(14deg) translateY(-30px);
+    transform: rotateX(6deg) rotateY(6deg) translateY(-14px);
   }
 }
 
@@ -36,15 +36,15 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  animation: float 7s ease-in-out infinite alternate;
+  animation: float 12s ease-in-out infinite alternate;
 }
 
 @keyframes float {
   from {
-    transform: translateY(-6px);
+    transform: translateY(-3px);
   }
   to {
-    transform: translateY(8px);
+    transform: translateY(4px);
   }
 }
 
@@ -129,10 +129,10 @@
   padding: 8px;
   display: grid;
   align-content: space-between;
-  background: linear-gradient(135deg, #8d84e0 0%, var(--accent) 80%);
-  box-shadow: 0 10px 18px -8px rgb(70 60 140 / 0.5);
+  background: linear-gradient(135deg, #a3acb5 0%, var(--accent) 80%);
+  box-shadow: 0 10px 18px -8px rgb(40 50 60 / 0.5);
   transform-style: preserve-3d;
-  animation: travel 9s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  animation: travel 16s ease-in-out infinite;
 }
 
 .chip {
@@ -160,19 +160,19 @@
 
 @keyframes travel {
   0%,
-  8% {
-    transform: translate3d(0, 0, 70px) rotateY(0deg) rotateZ(-4deg);
+  10% {
+    transform: translate3d(0, 0, 60px);
   }
-  33%,
-  41% {
-    transform: translate3d(34cqw, -8px, 110px) rotateY(180deg) rotateZ(2deg);
+  36%,
+  46% {
+    transform: translate3d(34cqw, -4px, 80px);
   }
-  66%,
-  74% {
-    transform: translate3d(68cqw, -14px, 150px) rotateY(360deg) rotateZ(-3deg);
+  72%,
+  82% {
+    transform: translate3d(68cqw, -6px, 100px);
   }
   100% {
-    transform: translate3d(0, 0, 70px) rotateY(720deg) rotateZ(-4deg);
+    transform: translate3d(0, 0, 60px);
   }
 }
 
@@ -209,6 +209,6 @@
   }
 
   .card {
-    transform: translate3d(0, 0, 70px) rotateZ(-4deg);
+    transform: translate3d(0, 0, 60px);
   }
 }

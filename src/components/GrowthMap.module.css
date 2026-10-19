@@ -80,8 +80,6 @@
     width: var(--space-4);
     height: 3px;
     background: linear-gradient(90deg, var(--line), var(--accent));
-    background-size: 200% 100%;
-    animation: stream 1.8s linear infinite;
   }
 
   .stage:not(:last-child)::before {
@@ -95,12 +93,6 @@
     border-top: 7px solid transparent;
     border-bottom: 7px solid transparent;
     transform: translateX(9px);
-  }
-}
-
-@keyframes stream {
-  to {
-    background-position: -200% 0;
   }
 }
 

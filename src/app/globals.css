@@ -1,27 +1,27 @@
 /* Design tokens live here and nowhere else. Components read these variables only. */
 :root {
-  /* Soft pastel palette. Backgrounds are pastel, text and icons use the deeper shades so contrast holds. */
-  --paper: #f8f6fd;
-  --paper-2: #f0ecfa;
+  /* Calm, quiet greys. One muted terracotta marks the single thing to look at. */
+  --paper: #f6f7f8;
+  --paper-2: #eceef0;
   --card: #ffffff;
-  --ink: #2d2a52;
-  --ink-2: #5a5782;
-  --line: #e3def2;
-  --accent: #6258bf;
-  --accent-soft: #e8e4fb;
+  --ink: #2b2f33;
+  --ink-2: #5b626a;
+  --line: #dfe2e5;
+  --accent: #4b5560;
+  --accent-soft: #e8ebee;
   --on-accent: #ffffff;
-  --signal: #c24b35;
-  --signal-soft: #fde7e0;
-  --pass: #1f7656;
-  --caution: #915f06;
-  --stop: #bb3652;
+  --signal: #b3553d;
+  --signal-soft: #f6e8e2;
+  --pass: #2a7357;
+  --caution: #86600f;
+  --stop: #ab3f58;
 
-  --mint: #d6f2e5;
-  --sky: #d8e9fc;
-  --lilac: #e7e0fb;
-  --butter: #fbf1cd;
-  --peach: #fde7e0;
-  --rose: #fcdde7;
+  --mint: #e2efe8;
+  --sky: #e1eaf1;
+  --lilac: #eceef0;
+  --butter: #f4efd9;
+  --peach: #f6e8e2;
+  --rose: #f4e3e8;
 
   --font-display-stack: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-sans-stack: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -34,10 +34,10 @@
   --space-6: 64px;
 
   --radius: 16px;
-  --shadow-soft: 0 1px 2px rgb(70 60 140 / 0.08), 0 6px 14px -6px rgb(70 60 140 / 0.16);
-  --shadow-1: 0 1px 2px rgb(70 60 140 / 0.06), 0 6px 16px -8px rgb(70 60 140 / 0.14);
-  --shadow-2: 0 2px 4px rgb(70 60 140 / 0.06), 0 16px 32px -14px rgb(70 60 140 / 0.22);
-  --shadow-3: 0 4px 8px rgb(70 60 140 / 0.08), 0 24px 44px -16px rgb(70 60 140 / 0.28);
+  --shadow-soft: 0 1px 2px rgb(40 50 60 / 0.06), 0 6px 14px -8px rgb(40 50 60 / 0.12);
+  --shadow-1: 0 1px 2px rgb(40 50 60 / 0.05), 0 6px 16px -10px rgb(40 50 60 / 0.12);
+  --shadow-2: 0 2px 4px rgb(40 50 60 / 0.05), 0 16px 32px -16px rgb(40 50 60 / 0.16);
+  --shadow-3: 0 4px 8px rgb(40 50 60 / 0.06), 0 24px 44px -18px rgb(40 50 60 / 0.2);
   --edge: color-mix(in srgb, var(--ink) 40%, transparent);
 
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
@@ -46,36 +46,36 @@
   --step-2: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
   --step-3: clamp(1.8rem, 1.4rem + 1.8vw, 2.6rem);
 
-  --move: 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --move: 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1d1b30;
-    --paper-2: #272440;
-    --card: #2b2848;
-    --ink: #f0ecff;
-    --ink-2: #b8b3da;
-    --line: #3c3860;
-    --accent: #a9a1f2;
-    --accent-soft: #38336a;
-    --on-accent: #1d1b30;
-    --signal: #ff9d86;
-    --signal-soft: #4a2d33;
-    --pass: #82dcb4;
-    --caution: #f0c56e;
-    --stop: #ff92a8;
-    --mint: #1f4638;
-    --sky: #203b57;
-    --lilac: #362f60;
-    --butter: #4b4222;
-    --peach: #4d2e2f;
-    --rose: #4c2b3b;
-    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 14px -6px rgb(0 0 0 / 0.5);
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 16px -8px rgb(0 0 0 / 0.5);
-    --shadow-2: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 32px -14px rgb(0 0 0 / 0.55);
-    --shadow-3: 0 4px 8px rgb(0 0 0 / 0.45), 0 24px 44px -16px rgb(0 0 0 / 0.6);
+    --paper: #1b1e21;
+    --paper-2: #24282c;
+    --card: #282c30;
+    --ink: #eceff1;
+    --ink-2: #aab1b8;
+    --line: #383d43;
+    --accent: #b9c0c8;
+    --accent-soft: #353a40;
+    --on-accent: #1b1e21;
+    --signal: #eba08a;
+    --signal-soft: #43302c;
+    --pass: #86d4b0;
+    --caution: #e8c476;
+    --stop: #f09aaa;
+    --mint: #213a30;
+    --sky: #213340;
+    --lilac: #2f3439;
+    --butter: #3d3720;
+    --peach: #40302b;
+    --rose: #3f2c33;
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 14px -8px rgb(0 0 0 / 0.45);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px -10px rgb(0 0 0 / 0.45);
+    --shadow-2: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 32px -16px rgb(0 0 0 / 0.5);
+    --shadow-3: 0 4px 8px rgb(0 0 0 / 0.4), 0 24px 44px -18px rgb(0 0 0 / 0.55);
     color-scheme: dark;
   }
 }

@@ -218,7 +218,7 @@
 
 .ringFg {
   fill: none;
-  stroke: var(--signal);
+  stroke: var(--accent);
   stroke-width: 4;
   stroke-linecap: round;
   transition: stroke-dasharray var(--move);

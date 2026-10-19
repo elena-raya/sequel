@@ -74,7 +74,6 @@
   font-weight: 600;
   cursor: pointer;
   transition: transform var(--move);
-  animation: pulse 2.4s ease-out infinite;
 }
 
 .play:hover {
@@ -93,18 +92,6 @@
 
 .playIcon svg {
   margin-left: 2px;
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 35%, transparent);
-  }
-  70% {
-    box-shadow: 0 0 0 12px transparent;
-  }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
 }
 
 .quiet {
@@ -128,7 +115,7 @@
   z-index: 90;
   pointer-events: none;
   border-radius: 20px;
-  box-shadow: 0 0 0 3px var(--accent), 0 0 0 9999px rgb(45 40 95 / 0.38);
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 9999px rgb(30 36 42 / 0.38);
   transition: top 0.4s ease, left 0.4s ease, width 0.4s ease, height 0.4s ease, opacity 0.25s ease;
 }
 

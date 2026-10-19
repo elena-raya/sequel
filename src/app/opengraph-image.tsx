@@ -14,22 +14,22 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f6f2ea",
-          color: "#1b2a2e",
+          background: "#f6f7f8",
+          color: "#2b2f33",
           padding: 72,
           fontFamily: "Georgia, serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 28, height: 28, borderRadius: 14, background: "#1b2a2e" }} />
-          <div style={{ width: 70, height: 4, background: "#1b2a2e" }} />
-          <div style={{ width: 44, height: 44, borderRadius: 22, background: "#a8391a" }} />
+          <div style={{ width: 28, height: 28, borderRadius: 14, background: "#2b2f33" }} />
+          <div style={{ width: 70, height: 4, background: "#2b2f33" }} />
+          <div style={{ width: 44, height: 44, borderRadius: 22, background: "#b3553d" }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ fontSize: 150, lineHeight: 1 }}>Sequel</div>
-          <div style={{ fontSize: 48, fontStyle: "italic", color: "#46575b" }}>The next step, with its reason.</div>
+          <div style={{ fontSize: 48, fontStyle: "italic", color: "#5b626a" }}>The next step, with its reason.</div>
         </div>
-        <div style={{ fontSize: 28, color: "#46575b", fontFamily: "sans-serif" }}>
+        <div style={{ fontSize: 28, color: "#5b626a", fontFamily: "sans-serif" }}>
           Built from public information, invented data, not affiliated with Ramp.
         </div>
       </div>
