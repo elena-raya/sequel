@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Built } from "./Built";
 import { Designer } from "./Designer";
+import { Glyph, type IconName } from "./icons";
 import { GrowthMap } from "./GrowthMap";
 import { Memo } from "./Memo";
 import { Scorecard } from "./Scorecard";
@@ -11,17 +12,17 @@ import { Tour, type Phase } from "./Tour";
 import { Workspace } from "./Workspace";
 import styles from "./Shell.module.css";
 
-const tabs = [
-  { id: "workspace", label: "Workspace" },
-  { id: "scorecard", label: "Scorecard" },
-  { id: "experiment", label: "Prove it" },
-  { id: "sql", label: "Ask the data" },
-  { id: "growth", label: "Growth map" },
-  { id: "memo", label: "Memo" },
-  { id: "built", label: "How it was built" },
+const tabs: readonly { id: string; label: string; icon: IconName }[] = [
+  { id: "workspace", label: "Workspace", icon: "spot" },
+  { id: "scorecard", label: "Scorecard", icon: "chart" },
+  { id: "experiment", label: "Prove it", icon: "flask" },
+  { id: "sql", label: "Ask the data", icon: "db" },
+  { id: "growth", label: "Growth map", icon: "grow" },
+  { id: "built", label: "How it was built", icon: "code" },
+  { id: "memo", label: "Memo", icon: "log" },
 ] as const;
 
-type TabId = (typeof tabs)[number]["id"];
+type TabId = "workspace" | "scorecard" | "experiment" | "sql" | "growth" | "memo" | "built";
 
 export function Shell() {
   const [active, setActive] = useState<TabId>("workspace");
@@ -55,45 +56,58 @@ export function Shell() {
 
   function onKey(e: React.KeyboardEvent, index: number) {
     let next = index;
-    if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
-    else if (e.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (index + 1) % tabs.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (index - 1 + tabs.length) % tabs.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = tabs.length - 1;
     else return;
     e.preventDefault();
-    go(tabs[next].id);
+    go(tabs[next].id as TabId);
     refs.current[tabs[next].id]?.focus();
   }
 
   return (
     <>
       <Tour phase={phase} setPhase={setPhase} setTab={setTab} />
-      <div className={`${phase === "welcome" ? styles.blurred : ""} ${phase === "playing" ? styles.touring : ""}`}>
-      <nav className={styles.bar} aria-label="Sections" data-tour="nav">
-        <div role="tablist" className={styles.tabs}>
-          {tabs.map((t, i) => (
-            <button
-              key={t.id}
-              ref={(el) => {
-                refs.current[t.id] = el;
-              }}
-              role="tab"
-              id={`tab-${t.id}`}
-              aria-selected={active === t.id}
-              aria-controls={`panel-${t.id}`}
-              tabIndex={active === t.id ? 0 : -1}
-              className={styles.tab}
-              onClick={() => go(t.id)}
-              onKeyDown={(e) => onKey(e, i)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        {phase === "done" && (
-          <button className={styles.tourBtn} onClick={() => setPhase("welcome")}>Take the tour</button>
-        )}
-      </nav>
+      <div className={`${styles.app} ${phase === "welcome" ? styles.blurred : ""} ${phase === "playing" ? styles.touring : ""}`}>
+        <aside className={styles.side}>
+          <div className={styles.brand} data-tour="header">
+            <span className={styles.mark} aria-hidden="true"><Glyph name="check" size={16} strokeWidth={2.2} /></span>
+            <div>
+              <strong>Sequel</strong>
+              <small>The next step, with its reason.</small>
+            </div>
+          </div>
+          <nav className={styles.nav} aria-label="Sections" data-tour="nav">
+            <div role="tablist" aria-orientation="vertical" className={styles.tabs}>
+              {tabs.map((t, i) => (
+                <button
+                  key={t.id}
+                  ref={(el) => {
+                    refs.current[t.id] = el;
+                  }}
+                  role="tab"
+                  id={`tab-${t.id}`}
+                  aria-selected={active === t.id}
+                  aria-controls={`panel-${t.id}`}
+                  tabIndex={active === t.id ? 0 : -1}
+                  className={styles.tab}
+                  onClick={() => go(t.id as TabId)}
+                  onKeyDown={(e) => onKey(e, i)}
+                >
+                  <Glyph name={t.icon} size={17} />
+                  <span>{t.label}</span>
+                </button>
+              ))}
+            </div>
+            {phase === "done" && (
+              <button className={styles.tourBtn} onClick={() => setPhase("welcome")}>
+                <Glyph name="play" size={14} /> Take the tour
+              </button>
+            )}
+          </nav>
+        </aside>
+        <div className={styles.content}>
       {/* Both panels stay mounted so the workspace keeps its state when you switch. */}
       <div role="tabpanel" id="panel-workspace" aria-labelledby="tab-workspace" hidden={active !== "workspace"}>
         <Workspace />
@@ -116,6 +130,7 @@ export function Shell() {
       <div role="tabpanel" id="panel-built" aria-labelledby="tab-built" hidden={active !== "built"}>
         {visited.has("built") || active === "built" ? <Built /> : null}
       </div>
+        </div>
       </div>
     </>
   );

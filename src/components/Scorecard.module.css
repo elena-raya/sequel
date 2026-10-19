@@ -1,7 +1,5 @@
 .page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-2) var(--space-5);
+  padding: var(--space-3);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
@@ -45,13 +43,13 @@
 }
 
 .gauge button {
-  min-height: 190px;
+  min-height: 148px;
 }
 
 .dial {
   position: relative;
-  width: 84px;
-  height: 84px;
+  width: 66px;
+  height: 66px;
 }
 
 .dial svg {
@@ -101,7 +99,7 @@
 }
 
 .pct b {
-  font-size: 1.2rem;
+  font-size: 0.95rem;
 }
 
 .pct small {
@@ -166,7 +164,7 @@
 }
 
 .missItem button {
-  min-height: 130px;
+  min-height: 100px;
 }
 
 .missName {
@@ -192,9 +190,9 @@
 }
 
 .chip {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
   background: var(--card);

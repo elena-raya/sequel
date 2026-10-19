@@ -5,6 +5,7 @@ import script from "./script.json";
 import durations from "./durations.json";
 import { dana } from "@/data/company";
 import { scenarios } from "@/data/scenarios";
+import { experiments, memo, plan } from "@/data/memo";
 
 const root = join(import.meta.dirname, "..", "..");
 const read = (f: string) => readFileSync(join(root, f), "utf8");
@@ -41,6 +42,26 @@ describe("tour script", () => {
     expect(script.find((s) => s.target === "reason")!.text).toMatch(/Forty-one vendor bills/);
     expect(scenarios).toHaveLength(40);
     expect(script.find((s) => s.target === "gauges")!.text).toMatch(/Forty invented companies/);
+  });
+
+  it("walks through the memo and says counts that match it", () => {
+    const text = (target: string) => script.find((s) => s.target === target)!.text;
+    // Words for the numbers the memo really contains.
+    expect(memo.why).toHaveLength(3);
+    expect(text("memo-rec")).toMatch(/three reasons/);
+    expect(memo.alternatives).toHaveLength(3);
+    expect(text("memo-rec")).toMatch(/three options I rejected/);
+    expect(memo.stop).toHaveLength(4);
+    expect(text("memo-risks")).toMatch(/four things that would make me stop/);
+    expect(experiments).toHaveLength(2);
+    expect(text("memo-experiments")).toMatch(/two experiments/);
+    expect(plan.map((p) => p.days)).toEqual([30, 60, 90]);
+    expect(text("memo-plan")).toMatch(/ninety days/);
+    expect(memo.questions).toHaveLength(3);
+    expect(text("memo-questions")).toMatch(/three questions/);
+    // Every memo part is on the memo tab, and they come in the order the page shows them.
+    const memoParts = script.filter((s) => s.tab === "memo").map((s) => s.target);
+    expect(memoParts).toEqual(["memo-rec", "memo-risks", "memo-experiments", "memo-plan", "memo-questions"]);
   });
 
   it("reads like a person talking, with none of the stock patterns", () => {

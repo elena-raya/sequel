@@ -44,11 +44,11 @@ export function Built() {
     <main className={styles.page}>
       <header>
         <p className={styles.badge}>Something I built outside of work</p>
-        <h1 className={styles.title}>How it was built</h1>
+        <h1 className="sr">How it was built</h1>
       </header>
 
       <Depth as="section" className={styles.problem} aria-labelledby="problem-h" eager tilt={0}>
-        <span className={styles.bigIcon} aria-hidden="true"><Glyph name="target" size={26} /></span>
+        <span className={styles.bigIcon} aria-hidden="true"><Glyph name="target" size={20} /></span>
         <div>
           <h2 id="problem-h" className={styles.h2}>The problem</h2>
           <p className={styles.lead}>{problem}</p>
@@ -61,7 +61,7 @@ export function Built() {
           {steps.map((s, i) => (
             <Depth as="li" key={s.title} delay={i * 100} tilt={0}>
               <span className={styles.stepNum} aria-hidden="true">{i + 1}</span>
-              <span className={styles.tile}><Glyph name={s.icon} size={26} /></span>
+              <span className={styles.tile}><Glyph name={s.icon} size={20} /></span>
               <strong>{s.title}</strong>
               <span className={styles.stepLine}>{s.line}</span>
             </Depth>
@@ -75,18 +75,18 @@ export function Built() {
           <Flip
             tone="pass"
             label="Rules, no model: every recommendation comes from fixed rules, so any answer can be traced."
-            front={<><Glyph name="scale" size={26} /><strong>Rules, no model</strong></>}
+            front={<><Glyph name="scale" size={20} /><strong>Rules, no model</strong></>}
             back={<span>Recommendations come from fixed rules, so any answer can be traced.</span>}
           />
           <Flip
             tone="caution"
             label="Optional wording: a model can reword a reason, and a fact check rejects any added number or claim. Off on this site."
-            front={<><Glyph name="spark" size={26} /><strong>Optional wording</strong></>}
+            front={<><Glyph name="spark" size={20} /><strong>Optional wording</strong></>}
             back={<span>A model can reword a reason. A fact check rejects any added number or claim. Off on this site.</span>}
           />
           <Flip
             label="Tour voice: Kokoro, run on my own machine."
-            front={<><Glyph name="eye" size={26} /><strong>Tour voice</strong></>}
+            front={<><Glyph name="eye" size={20} /><strong>Tour voice</strong></>}
             back={<span>Kokoro, run on my own machine.</span>}
           />
         </div>

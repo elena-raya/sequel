@@ -1,7 +1,5 @@
 .page {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-2) var(--space-5);
+  padding: var(--space-3);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
@@ -70,9 +68,9 @@
 
 .bigIcon {
   flex: none;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
   color: var(--ink-2);
@@ -222,9 +220,9 @@
 }
 
 .expTop .bigIcon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--mint);
   color: var(--pass);
 }
@@ -410,3 +408,10 @@
   font-size: var(--step--1);
 }
 
+
+/* Sections that the tour spotlights together sit in one group, with the same spacing as the page. */
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}

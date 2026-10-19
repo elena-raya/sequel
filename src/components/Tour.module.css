@@ -126,9 +126,9 @@
 .bar {
   position: fixed;
   z-index: 95;
-  left: var(--space-2);
+  left: calc(var(--side-w) + var(--space-2));
   right: var(--space-2);
-  bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
+  bottom: calc(var(--bottom-nav) + var(--space-2) + env(safe-area-inset-bottom));
   margin: 0 auto;
   max-width: 640px;
   padding: var(--space-2);

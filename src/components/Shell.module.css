@@ -1,57 +1,115 @@
-.bar {
+/* Navigation lives in a left sidebar, and the content uses the whole width beside it. */
+.app {
+  display: grid;
+  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.side {
   position: sticky;
   top: 0;
-  z-index: 5;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-2);
+  background: var(--card);
+  border-right: 1px solid var(--line);
+  z-index: 20;
+}
+
+.brand {
   display: flex;
   align-items: center;
+  gap: 10px;
+  padding: 0 6px;
+}
+
+.brand strong {
+  display: block;
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
+.mark {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.nav {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .tabs {
-  flex: 1;
-  min-width: 0;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-2);
   display: flex;
-  gap: var(--space-1);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-  display: none;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .tab {
-  background: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 10px;
   border: none;
-  border-bottom: 3px solid transparent;
-  min-height: 48px;
-  padding: 0 var(--space-2);
-  cursor: pointer;
-  flex: none;
-  white-space: nowrap;
-  font-weight: 600;
+  border-radius: 10px;
+  background: transparent;
   color: var(--ink-2);
-  transition: color var(--move), border-color var(--move);
+  font-weight: 500;
+  font-size: var(--step-0);
+  text-align: left;
+  white-space: nowrap;
+  transition: background var(--move), color var(--move);
 }
 
 .tab:hover {
+  background: var(--paper);
   color: var(--ink);
 }
 
 .tab[aria-selected="true"] {
+  background: var(--accent-soft);
   color: var(--ink);
-  border-bottom-color: var(--ink-2);
+  font-weight: 600;
 }
 
-@media (max-width: 480px) {
-  .tab {
-    padding: 0 12px;
-  }
+.tourBtn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+
+.content {
+  min-width: 0;
 }
 
 .blurred {
@@ -61,59 +119,69 @@
 }
 
 /* During the tour the page can scroll but not be clicked, so the tour stays in control. */
-.touring {
-  padding-bottom: 240px;
+.touring .content {
+  padding-bottom: 260px;
 }
 
-.touring [role="tabpanel"],
-.touring nav {
+.touring .side,
+.touring [role="tabpanel"] {
   pointer-events: none;
 }
 
-.tourBtn {
-  flex: none;
-  margin-right: var(--space-2);
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--card);
-  color: var(--ink-2);
-  font-weight: 600;
-  font-size: var(--step--1);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-/* A bar along the tab strip fills as the page scrolls, where the browser can link animation to scroll. */
-.bar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 3px;
-  background: var(--ink-2);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  pointer-events: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  .bar::after {
-    animation: fillbar linear both;
-    animation-timeline: scroll(root);
+/* On a phone the sidebar becomes a bar along the bottom, so there is still no header. */
+@media (max-width: 899px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
 
-@keyframes fillbar {
-  to {
-    transform: scaleX(1);
+  .side {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: auto;
+    flex-direction: row;
+    gap: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-right: none;
+    border-top: 1px solid var(--line);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .bar::after {
+  .brand {
     display: none;
+  }
+
+  .nav {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: var(--space-1);
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabs {
+    flex-direction: row;
+    gap: 2px;
+  }
+
+  .tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 0.68rem;
+  }
+
+  .tourBtn {
+    margin-top: 0;
+    flex: none;
+    min-height: 44px;
+  }
+
+  .content {
+    padding-bottom: calc(var(--bottom-nav) + 12px);
   }
 }

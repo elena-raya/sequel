@@ -30,15 +30,16 @@ export function Memo() {
       <header className={styles.head}>
         <div>
           <p className={styles.badge}>Decision memo · built from public information, invented data, not affiliated with Ramp</p>
-          <h1 className={styles.title}>{memo.title}</h1>
+          <h1 className="sr">{memo.title}</h1>
         </div>
         <button className={`${styles.print} noprint`} onClick={() => window.print()}>
           <Glyph name="log" size={18} /> Print
         </button>
       </header>
 
+      <div className={styles.group} data-tour="memo-rec">
       <Depth as="section" className={styles.rec} aria-labelledby="rec-h" eager tilt={2}>
-        <span className={styles.bigIcon} aria-hidden="true"><Glyph name="spark" size={34} /></span>
+        <span className={styles.bigIcon} aria-hidden="true"><Glyph name="spark" size={20} /></span>
         <div>
           <h2 id="rec-h" className={styles.h2}>Recommendation</h2>
           <p className={styles.lead}>{memo.recommendation}</p>
@@ -51,7 +52,7 @@ export function Memo() {
           {memo.why.map((w, i) => (
             <Depth key={w.text} delay={i * 90} tilt={6}>
               <div className={styles.card}>
-                <Glyph name={w.icon as IconName} size={30} className={styles.accent} />
+                <Glyph name={w.icon as IconName} size={22} className={styles.accent} />
                 <p>{w.text}</p>
               </div>
             </Depth>
@@ -65,7 +66,7 @@ export function Memo() {
           {memo.alternatives.map((a, i) => (
             <Depth key={a.name} delay={i * 90} tilt={6}>
               <div className={`${styles.card} ${styles.rejected}`}>
-                <Glyph name="cross" size={30} className={styles.stopIcon} />
+                <Glyph name="cross" size={22} className={styles.stopIcon} />
                 <strong>{a.name}</strong>
                 <p>{a.rejected}</p>
               </div>
@@ -73,7 +74,9 @@ export function Memo() {
           ))}
         </div>
       </section>
+      </div>
 
+      <div className={styles.group} data-tour="memo-risks">
       <section aria-labelledby="risk-h">
         <h2 id="risk-h" className={styles.h2}>Risks</h2>
         <ul className={styles.risks}>
@@ -93,16 +96,18 @@ export function Memo() {
           {memo.stop.map((s, i) => (
             <Depth key={s} delay={i * 80} tilt={6}>
               <div className={`${styles.card} ${styles.stopCard}`}>
-                <Glyph name="stop" size={34} className={styles.stopIcon} />
+                <Glyph name="stop" size={24} className={styles.stopIcon} />
                 <p>{s}</p>
               </div>
             </Depth>
           ))}
         </div>
       </section>
+      </div>
 
-      <Depth as="section" className={styles.ask} data-tour="memo-ask" aria-labelledby="ask-h" tilt={2}>
-        <span className={styles.bigIcon} aria-hidden="true"><Glyph name="users" size={34} /></span>
+      <div className={styles.group} data-tour="memo-experiments">
+      <Depth as="section" className={styles.ask} aria-labelledby="ask-h" tilt={2}>
+        <span className={styles.bigIcon} aria-hidden="true"><Glyph name="users" size={20} /></span>
         <div>
           <h2 id="ask-h" className={styles.h2}>The ask</h2>
           <p className={styles.lead}>{memo.ask}</p>
@@ -118,7 +123,7 @@ export function Memo() {
               <Depth key={e.id} delay={i * 110} tilt={4}>
                 <article className={styles.exp}>
                   <div className={styles.expTop}>
-                    <span className={styles.bigIcon} aria-hidden="true"><Glyph name="flask" size={28} /></span>
+                    <span className={styles.bigIcon} aria-hidden="true"><Glyph name="flask" size={18} /></span>
                     <div>
                       <h3 className={styles.expName}>{e.name}</h3>
                       <span className={styles.hyp}>{e.hypothesis}</span>
@@ -146,8 +151,9 @@ export function Memo() {
           })}
         </div>
       </section>
+      </div>
 
-      <section aria-labelledby="plan-h">
+      <section aria-labelledby="plan-h" data-tour="memo-plan">
         <h2 id="plan-h" className={styles.h2}>The first 90 days</h2>
         <div className={styles.timeline}>
           {plan.map((p, i) => (
@@ -169,7 +175,7 @@ export function Memo() {
         </div>
       </section>
 
-      <section aria-labelledby="q-h">
+      <section aria-labelledby="q-h" data-tour="memo-questions">
         <h2 id="q-h" className={styles.h2}>Three questions for your team</h2>
         <ol className={styles.bubbles}>
           {memo.questions.map((q, i) => (

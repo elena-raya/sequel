@@ -32,7 +32,7 @@ export function GrowthMap({ onOpenQuery }: Props) {
     <main className={styles.page}>
       <header>
         <p className={styles.badge}>My own design · illustrative · no Ramp figures</p>
-        <h1 className={styles.title}>Where AI could help</h1>
+        <h1 className="sr">Where AI could help</h1>
         <p className={styles.hint}><Glyph name="hand" size={18} /> Tap a stage to open it.</p>
       </header>
 
@@ -49,7 +49,7 @@ export function GrowthMap({ onOpenQuery }: Props) {
                 aria-controls={`stage-${s.id}`}
                 onClick={() => setOpen(isOpen ? null : s.id)}
               >
-                <span className={styles.tile} style={{ "--tint": stageTint[s.id] } as React.CSSProperties}><Glyph name={stageIcon[s.id]} size={26} strokeWidth={1.7} /></span>
+                <span className={styles.tile} style={{ "--tint": stageTint[s.id] } as React.CSSProperties}><Glyph name={stageIcon[s.id]} size={20} strokeWidth={1.8} /></span>
                 <strong className={styles.name}>{s.name}</strong>
                 <span className={styles.metric}><Glyph name="chart" size={14} /> {s.metric}</span>
               </button>

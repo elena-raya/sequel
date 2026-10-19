@@ -8,7 +8,7 @@
   perspective: 900px;
   display: block;
   width: 100%;
-  min-height: 78px;
+  min-height: 64px;
   color: inherit;
 }
 
@@ -30,8 +30,8 @@
   grid-area: 1 / 1;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 16px;
-  padding: 12px 8px;
+  border-radius: 12px;
+  padding: 8px 6px;
   display: grid;
   align-content: center;
   justify-items: center;

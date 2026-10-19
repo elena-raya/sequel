@@ -5,7 +5,6 @@ import { company, dana, products } from "@/data/company";
 import { recommend } from "@/lib/engine";
 import type { NotNowReason, ProductId, Signal, SignalId } from "@/lib/types";
 import { Flip } from "./Flip";
-import { Hero } from "./Hero";
 import { Glyph, type IconName } from "./icons";
 import { Depth } from "./motion";
 import { ProductMap } from "./ProductMap";
@@ -130,14 +129,8 @@ export function Workspace() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header} data-tour="header">
-        <div className={styles.headText}>
-          <p className={styles.badge}>Prototype · built from public information, invented data, not affiliated with Ramp</p>
-          <h1 className={styles.title}>Sequel</h1>
-          <p className={styles.tagline}>The next step, with its reason.</p>
-        </div>
-        <Hero />
-      </header>
+      <h1 className="sr">Sequel</h1>
+      <p className={styles.disclaimer}>Prototype · built from public information, invented data, not affiliated with Ramp</p>
 
       <section className={styles.grid} aria-label="Workspace">
         <div className={styles.world}>
@@ -174,14 +167,14 @@ export function Workspace() {
             <>
               <div className={styles.top}>
                 <span className={styles.tile} aria-hidden="true">
-                  <Glyph name={product.id} size={28} strokeWidth={1.7} />
+                  <Glyph name={product.id} size={22} strokeWidth={1.8} />
                 </span>
                 <div className={styles.topText}>
                   <p className={styles.eyebrow}>Next for {company.admin}</p>
                   <h2 className={styles.product} ref={headingRef} tabIndex={-1}>{product.name}</h2>
                 </div>
                 <div className={styles.ring} role="img" aria-label={`Match ${rec.matchScore} out of 100`}>
-                  <svg viewBox="0 0 44 44" width="60" height="60">
+                  <svg viewBox="0 0 44 44" width="48" height="48">
                     <circle cx="22" cy="22" r="18" className={styles.ringBg} />
                     <circle cx="22" cy="22" r="18" className={styles.ringFg} pathLength={100} strokeDasharray={`${rec.matchScore} 100`} />
                   </svg>
@@ -206,11 +199,11 @@ export function Workspace() {
               </p>
 
               <div className={styles.tiles} data-tour="controls" role="region" aria-label={`What ${product.name} will and will not do`}>
-                <Flip tone="pass" label={`Will: ${product.does}`} front={<><Glyph name="check" size={24} className={styles.pass} /><strong>Will</strong></>} back={<span>{product.does}</span>} />
-                <Flip tone="stop" label={`Never: ${product.neverDoes}`} front={<><Glyph name="cross" size={24} className={styles.stop} /><strong>Never</strong></>} back={<span>{product.neverDoes}</span>} />
-                <Flip label={`Reads: ${product.reads.join(", ")}`} front={<><Glyph name="db" size={24} /><strong>Reads</strong></>} back={<span>{product.reads.join(", ")}</span>} />
-                <Flip label={`Approves: ${product.approver} signs off`} front={<><Glyph name="person" size={24} /><strong>Approves</strong></>} back={<span>{product.approver} signs off</span>} />
-                <Flip label="Records: every action goes in an audit trail" front={<><Glyph name="log" size={24} /><strong>Records</strong></>} back={<span>Every action goes in an audit trail</span>} />
+                <Flip tone="pass" label={`Will: ${product.does}`} front={<><Glyph name="check" size={20} className={styles.pass} /><strong>Will</strong></>} back={<span>{product.does}</span>} />
+                <Flip tone="stop" label={`Never: ${product.neverDoes}`} front={<><Glyph name="cross" size={20} className={styles.stop} /><strong>Never</strong></>} back={<span>{product.neverDoes}</span>} />
+                <Flip label={`Reads: ${product.reads.join(", ")}`} front={<><Glyph name="db" size={20} /><strong>Reads</strong></>} back={<span>{product.reads.join(", ")}</span>} />
+                <Flip label={`Approves: ${product.approver} signs off`} front={<><Glyph name="person" size={20} /><strong>Approves</strong></>} back={<span>{product.approver} signs off</span>} />
+                <Flip label="Records: every action goes in an audit trail" front={<><Glyph name="log" size={20} /><strong>Records</strong></>} back={<span>Every action goes in an audit trail</span>} />
               </div>
 
               {trying && (
@@ -268,7 +261,7 @@ export function Workspace() {
             </>
           ) : (
             <div className={styles.empty}>
-              <span className={styles.tile} aria-hidden="true"><Glyph name="check" size={28} /></span>
+              <span className={styles.tile} aria-hidden="true"><Glyph name="check" size={22} /></span>
               <h2 className={styles.product}>Nothing to suggest</h2>
               <p className={styles.reason}>{rec.reason}</p>
               <button className={styles.ghost} onClick={reset}>

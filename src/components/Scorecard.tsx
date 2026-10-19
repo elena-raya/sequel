@@ -39,12 +39,12 @@ function Gauge({ m, i }: { m: Measure; i: number }) {
         front={
           <>
             <div className={styles.dial} role="img" aria-label={`${pct} percent`}>
-              <svg viewBox="0 0 44 44" width="84" height="84">
+              <svg viewBox="0 0 44 44" width="66" height="66">
                 <circle cx="22" cy="22" r="18" className={styles.bg} />
                 <circle cx="22" cy="22" r="18" pathLength={100} strokeDasharray={`${pct} 100`} className={`${styles.fg} ${styles[tone]}`} />
               </svg>
               <span className={styles.pct}>
-                <Glyph name={measureIcon[m.id]} size={18} />
+                <Glyph name={measureIcon[m.id]} size={14} />
                 <b>{pct}<small>%</small></b>
               </span>
             </div>
@@ -70,7 +70,7 @@ export function Scorecard() {
     <main className={styles.page}>
       <header className={styles.head}>
         <p className={styles.badge}>Invented scenarios · draft labels, not yet independent</p>
-        <h1 className={styles.title}>How the recommender grades</h1>
+        <h1 className="sr">How the recommender grades</h1>
         <p className={styles.hint}><Glyph name="hand" size={18} /> Tap a card to flip it.</p>
       </header>
 
@@ -99,13 +99,13 @@ export function Scorecard() {
                     <strong className={styles.missName}>{m.scenario.company}</strong>
                     <span className={styles.versus}>
                       <span className={styles.side}>
-                        <span className={styles.chip}><Glyph name={iconFor(m.engineSaid)} size={22} /></span>
+                        <span className={styles.chip}><Glyph name={iconFor(m.engineSaid)} size={18} /></span>
                         <small>Engine</small>
                         <b>{nameFor(m.engineSaid)}</b>
                       </span>
                       <Glyph name="arrow" size={22} className={styles.vs} />
                       <span className={`${styles.side} ${styles.expected}`}>
-                        <span className={styles.chip}><Glyph name={iconFor(m.draftLabel)} size={22} /></span>
+                        <span className={styles.chip}><Glyph name={iconFor(m.draftLabel)} size={18} /></span>
                         <small>Label</small>
                         <b>{nameFor(m.draftLabel)}</b>
                       </span>

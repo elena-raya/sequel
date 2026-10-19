@@ -116,7 +116,7 @@ export function SqlLab({ active, initialQuery }: { active: boolean; initialQuery
     <main className={styles.page}>
       <header>
         <p className={styles.badge}>An in-browser database · invented data · nothing leaves this page</p>
-        <h1 className={styles.title}>Ask the data</h1>
+        <h1 className="sr">Ask the data</h1>
       </header>
 
       <nav className={styles.chips} aria-label="Queries">

@@ -1,7 +1,5 @@
 .page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-2) var(--space-5);
+  padding: var(--space-3);
   display: grid;
   gap: var(--space-3);
 }

@@ -1,7 +1,5 @@
 .page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-2) var(--space-5);
+  padding: var(--space-3);
 }
 
 .header {
@@ -72,15 +70,15 @@
 }
 
 .avatar {
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent);
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1rem;
   box-shadow: var(--shadow-soft);
 }
 
@@ -94,8 +92,8 @@
 }
 
 .iconBtn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid var(--line);
   color: var(--ink-2);
@@ -164,9 +162,9 @@
 /* The product icon sits on a slab, so the answer looks like an object, not a label. */
 .tile {
   flex: none;
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
   display: grid;
   place-items: center;
   color: var(--signal);
@@ -192,8 +190,8 @@
 
 .ring {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   flex: none;
 }
 
@@ -207,7 +205,7 @@
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 0.85rem;
 }
 
 .ringBg {
@@ -324,8 +322,8 @@
   justify-items: center;
   gap: 6px;
   padding: 10px 8px;
-  min-height: 62px;
-  border-radius: 14px;
+  min-height: 52px;
+  border-radius: 12px;
   background: var(--paper-2);
   border: 2px solid var(--line);
   box-shadow: var(--shadow-soft);
@@ -376,9 +374,9 @@
 }
 
 .stepIcon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   background: var(--lilac);
@@ -417,3 +415,14 @@
 }
 
 
+
+.disclaimer {
+  display: inline-block;
+  font-size: 0.68rem;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin: 0 0 var(--space-2);
+}

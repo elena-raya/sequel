@@ -16,7 +16,7 @@ Built from public information, invented data, not affiliated with Ramp. Nothing 
 | Memo | A decision memo told in icons: recommendation, rejected options, risks, stop rules, two experiments and a 90 day plan |
 | How it was built | The problem in one line, how AI built it, what the AI does inside the app, what checks it, what is not done yet, and a copyable short answer |
 
-A voiced tour (12 parts, about 160 seconds, Kokoro) walks through all of it.
+A voiced tour (16 parts, about 197 seconds, Kokoro) walks through all of it, memo included.
 
 ## Run it
 

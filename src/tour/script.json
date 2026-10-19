@@ -66,9 +66,33 @@
     "text": "I built Sequel with Claude Code. Claude planned it with me and wrote the code and tests, and I made the calls on scope, wording and look. The part that reads the data is plain rules with no model, so every answer can be traced, and a fact check blocks any sentence that adds a claim."
   },
   {
+    "id": "s13",
+    "tab": "memo",
+    "target": "memo-rec",
+    "text": "Now the decision memo. It opens with the recommendation in one line, then three reasons it should work, and three options I rejected."
+  },
+  {
+    "id": "s14",
+    "tab": "memo",
+    "target": "memo-risks",
+    "text": "Next, the risks, each paired with how it is handled. Below them are the four things that would make me stop, written down before any test runs."
+  },
+  {
+    "id": "s15",
+    "tab": "memo",
+    "target": "memo-experiments",
+    "text": "Then the ask. Two weeks with a data scientist and an engineer, and two experiments ready to run. Each shows the people needed and the guardrails, and the decision rule is one tap away."
+  },
+  {
+    "id": "s16",
+    "tab": "memo",
+    "target": "memo-plan",
+    "text": "The memo ends with the first ninety days. Learn in the first thirty, test in the next thirty, and scale in the last thirty, with every item tied to a duty in your posting."
+  },
+  {
     "id": "s11",
     "tab": "memo",
-    "target": "memo-ask",
-    "text": "Here is what is still open. Nothing here has run at Ramp's scale, and my pilot and customer conversations are still ahead. The memo gives my recommendation, what would make me stop, and three questions for your team."
+    "target": "memo-questions",
+    "text": "Last, three questions I would bring to your team. And here is what is still open. Nothing here has run at Ramp's scale, and my pilot and customer conversations are still ahead."
   }
 ]

@@ -90,7 +90,7 @@ export function Designer({ onNavigate }: Props) {
     <main className={styles.page}>
       <header>
         <p className={styles.badge}>Every number on this tab is invented</p>
-        <h1 className={styles.title}>Prove it worked</h1>
+        <h1 className="sr">Prove it worked</h1>
       </header>
 
       <Depth as="section" className={styles.panel} aria-labelledby="designer-h" tilt={1.5}>
