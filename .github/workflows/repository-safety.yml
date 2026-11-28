@@ -1,0 +1,196 @@
+name: Repository safety
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-safety:
+    name: Repository safety check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Fetch Git objects without retaining credentials
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Scan every introduced commit with the base branch policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          read -r base head policy < <(python3 - <<'PY'
+          import json
+          import os
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as stream:
+              event = json.load(stream)
+          if "pull_request" in event:
+              base = event["pull_request"]["base"]["sha"]
+              head = event["pull_request"]["head"]["sha"]
+              policy = base
+          else:
+              base = event["merge_group"]["base_sha"]
+              head = event["merge_group"]["head_sha"]
+              policy = base
+          print(base, head, policy)
+          PY
+          )
+          workflow=.github/workflows/repository-safety.yml
+          trusted="$RUNNER_TEMP/repository-safety-trusted.yml"
+          if ! git show "$policy:$workflow" > "$trusted"; then
+            # The first installation has no policy on the base branch yet.
+            # Review this bootstrap PR manually before requiring the new check.
+            test "$GITHUB_EVENT_NAME" = pull_request
+            git show "$head:$workflow" > "$trusted"
+          fi
+          check="$RUNNER_TEMP/git-safety-check.py"
+          python3 -I - "$trusted" "$check" <<'PY'
+          import pathlib
+          import sys
+          import textwrap
+
+          lines = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
+          begin = lines.index(" " * 10 + "# BEGIN_REPOSITORY_POLICY")
+          end = lines.index(" " * 10 + "# END_REPOSITORY_POLICY", begin + 1)
+          pathlib.Path(sys.argv[2]).write_text(
+              textwrap.dedent("\n".join(lines[begin + 1:end])) + "\n", encoding="utf-8"
+          )
+          PY
+          python3 -I "$check" range "$base" "$head"
+          : <<'END_REPOSITORY_POLICY'
+          # BEGIN_REPOSITORY_POLICY
+          #!/usr/bin/env python3
+          """Scan staged Git blobs or introduced commits. Never print matched content."""
+          import argparse
+          import os
+          import re
+          import subprocess
+          import sys
+          
+          MAX_BLOB_BYTES = 64 * 1024 * 1024
+          ENV_PATH = re.compile(r"^\.env(?:rc)?(?:[.].*)?$", re.I)
+          ENV_SAMPLE = re.compile(r"\.(example|sample|template|dist)$", re.I)
+          KEY_PATH = re.compile(r"^(id_(?:rsa|dsa|ecdsa|ed25519)(?:_sk)?|.+\.(?:p12|pfx|key|jks|keystore))$", re.I)
+          RULES = {
+              "private key": re.compile(rb"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----\s*[A-Za-z0-9+/=\r\n]{40,}"),
+              "GitHub credential": re.compile(rb"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{35,})\b"),
+              "AWS access key ID": re.compile(rb"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
+              "Stripe live secret": re.compile(rb"\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b"),
+              "plaintext credential assignment": re.compile(
+                  rb"(?im)^\s*(?:export\s+)?(?:[A-Z0-9_]*(?:API_KEY|ACCESS_TOKEN|SECRET_KEY|PASSWORD|CLIENT_SECRET))"
+                  rb"\s*=\s*['\"]?[A-Za-z0-9_+/=-]{20,}['\"]?\s*$"
+              ),
+              "PolinRider node loader": re.compile(rb"\bnode\s+(?:\./)?init(?:\s*(?:&&|;|$)|\.js\b)", re.M),
+              "download piped into a shell": re.compile(rb"\b(?:curl|wget)\b[^\r\n|]{1,500}\|\s*(?:sudo\s+)?(?:ba|da|z)?sh\b"),
+              "encoded dynamic execution": re.compile(rb"\b(?:eval|new\s+Function)\s*\(\s*(?:atob|Buffer\.from)\s*\("),
+          }
+          BINARY = re.compile(rb"^(?:MZ|\x7fELF|\xfe\xed\xfa[\xce\xcf]|[\xce\xcf]\xfa\xed\xfe)")
+          OPAQUE_FILE = re.compile(rb"^(?:PK\x03\x04|\x1f\x8b|7z\xbc\xaf\x27\x1c|version https://git-lfs.github.com/spec/v1\n)")
+          EXECUTION = re.compile(rb"\b(?:eval|new\s+Function|exec|spawn)\s*\(")
+          OBJECT_ID = re.compile(r"[a-f0-9]{40}|[a-f0-9]{64}")
+          
+          
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          
+          
+          def object_id(value):
+              if not OBJECT_ID.fullmatch(value):
+                  raise ValueError("Expected a full Git object ID.")
+              return value
+          
+          
+          def changes(*args):
+              fields = git(*args).split(b"\0")
+              for metadata, path in zip(fields[0:-1:2], fields[1:-1:2]):
+                  _, mode, _, oid, status = metadata[1:].decode("ascii").split()
+                  if status[0] in "AMT":
+                      yield mode, oid, os.fsdecode(path)
+          
+          
+          def commits(head, excluded):
+              yield from git("rev-list", head, *(f"^{ref}" for ref in excluded)).decode().splitlines()
+          
+          
+          def check(changed):
+              violations = set()
+              seen = set()
+              for mode, oid, path in changed:
+                  if (mode, oid, path) in seen:
+                      continue
+                  seen.add((mode, oid, path))
+                  name = path.rsplit("/", 1)[-1]
+                  if ENV_PATH.fullmatch(name) and not ENV_SAMPLE.search(name):
+                      violations.add((path, "local environment file"))
+                  if KEY_PATH.fullmatch(name):
+                      violations.add((path, "private key or credential store file"))
+                  if mode == "160000":
+                      violations.add((path, "new or changed submodule requires review"))
+                      continue
+                  if int(git("cat-file", "-s", oid)) > MAX_BLOB_BYTES:
+                      violations.add((path, "blob exceeds the scan size limit"))
+                      continue
+                  data = git("cat-file", "blob", oid)
+                  if BINARY.match(data):
+                      violations.add((path, "native executable binary"))
+                  if OPAQUE_FILE.match(data):
+                      violations.add((path, "compressed file or Git LFS object requires review"))
+                  for label, pattern in RULES.items():
+                      if pattern.search(data):
+                          violations.add((path, label))
+                  if b"AUTH_API_KEY" in data and EXECUTION.search(data):
+                      violations.add((path, "documented loader credential alongside dynamic execution"))
+              for path, label in sorted(violations):
+                  print(f"Blocked {ascii(path)} — {label}", file=sys.stderr)
+              return bool(violations)
+          
+          
+          def check_commits(revisions):
+              return check(
+                  item
+                  for commit in revisions
+                  for item in changes("diff-tree", "--root", "-m", "--no-commit-id", "-r",
+                                      "--raw", "--no-abbrev", "--no-renames", "-z", commit)
+              )
+          
+          
+          def main():
+              parser = argparse.ArgumentParser()
+              parser.add_argument("mode", choices=("staged", "range", "pre-push"))
+              parser.add_argument("revisions", nargs="*")
+              args = parser.parse_args()
+              if args.mode == "staged" and not args.revisions:
+                  return check(changes("diff", "--cached", "--raw", "--no-abbrev", "--no-renames", "-z"))
+              if args.mode == "range" and len(args.revisions) == 2:
+                  base, head = map(object_id, args.revisions)
+                  return check_commits(commits(head, [] if set(base) == {"0"} else [base]))
+              if args.mode == "pre-push" and not args.revisions:
+                  to_scan = set()
+                  for line in sys.stdin:
+                      _, local, _, remote = line.split()
+                      local, remote = object_id(local), object_id(remote)
+                      if set(local) == {"0"}:
+                          continue
+                      # Peel annotated tags. A new remote ref scans its complete history.
+                      head = git("rev-parse", f"{local}^{{commit}}").decode().strip()
+                      excluded = []
+                      if set(remote) != {"0"}:
+                          excluded.append(git("rev-parse", f"{remote}^{{commit}}").decode().strip())
+                      to_scan.update(commits(head, excluded))
+                  return check_commits(sorted(to_scan))
+              parser.error("Incorrect arguments for the selected scan mode.")
+          
+          
+          if __name__ == "__main__":
+              try:
+                  sys.exit(main())
+              except (OSError, ValueError, subprocess.SubprocessError):
+                  sys.exit("Git safety check could not finish. The operation was blocked.")
+          # END_REPOSITORY_POLICY
+          END_REPOSITORY_POLICY
